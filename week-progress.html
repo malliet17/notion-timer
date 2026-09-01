@@ -35,7 +35,7 @@ const dayOfWeek=now.getDay();
 const dayNames=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 
 // ISO week number
-function getWeek(d){const t=new Date(d.valueOf());t.setDate(t.getDate()+3-(t.getDay()+6)%7);const y=t.getFullYear();const w=Math.ceil((((t-new Date(y,0,4))/864e5)+1)/7);return w;}
+function getWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const yStart=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil((((t-yStart)/864e5)+1)/7);}
 
 const wk=getWeek(now);
 document.getElementById('weekNum').textContent='WEEK '+wk;
