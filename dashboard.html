@@ -5,220 +5,297 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Command Center</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
-    --bg: #111113;
-    --card: rgba(255,255,255,0.03);
-    --card-border: rgba(255,255,255,0.06);
-    --text: #e4e4e7;
-    --text-dim: #71717a;
-    --text-muted: #3f3f46;
-    --accent: #3b82f6;
-    --accent-glow: rgba(59,130,246,0.15);
-    --green: #22c55e;
-    --amber: #f59e0b;
-    --ring-track: #27272a;
+    --bg: #0a0a0c;
+    --surface: rgba(255,255,255,0.025);
+    --surface-hover: rgba(255,255,255,0.045);
+    --border: rgba(255,255,255,0.05);
+    --border-lit: rgba(255,255,255,0.08);
+    --text: #f0f0f3;
+    --text-secondary: #8b8b96;
+    --text-muted: #44444d;
+    --blue: #5b9cf6;
+    --blue-dim: rgba(91,156,246,0.12);
+    --green: #3ddc84;
+    --green-dim: rgba(61,220,132,0.12);
+    --amber: #ffb84d;
+    --amber-dim: rgba(255,184,77,0.12);
+    --purple: #a78bfa;
+    --purple-dim: rgba(167,139,250,0.10);
+    --grad-start: #5b9cf6;
+    --grad-end: #3ddc84;
   }
   body {
     background: var(--bg);
     color: var(--text);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    min-height: 100vh;
+  }
+  /* Subtle ambient glow */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -40%; left: -20%;
+    width: 140%; height: 80%;
+    background: radial-gradient(ellipse at 30% 50%, rgba(91,156,246,0.04) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(61,220,132,0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
   }
   .dashboard {
-    max-width: 420px;
+    position: relative;
+    z-index: 1;
+    max-width: 400px;
     margin: 0 auto;
-    padding: 20px 16px 12px;
+    padding: 24px 18px 16px;
   }
 
   /* ─── Header ─── */
   .header {
     display: flex;
     justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 16px;
-    padding: 0 2px;
+    align-items: flex-start;
+    margin-bottom: 22px;
   }
   .header-day {
     font-size: 11px;
-    font-weight: 500;
-    color: var(--text-dim);
+    font-weight: 600;
+    color: var(--text-secondary);
     text-transform: uppercase;
-    letter-spacing: 1.5px;
-    margin-bottom: 2px;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
   }
   .header-date {
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: -0.5px;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, var(--text) 40%, var(--text-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
-  .header-badge {
+  .week-pill {
+    margin-top: 4px;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: 6px;
-    padding: 5px 10px;
+    gap: 4px;
+    background: var(--blue-dim);
+    border: 1px solid rgba(91,156,246,0.15);
+    border-radius: 20px;
+    padding: 4px 12px;
     font-size: 11px;
-    color: var(--text-dim);
-    font-weight: 500;
+    font-weight: 600;
+    color: var(--blue);
     letter-spacing: 0.5px;
   }
-  .header-badge .wk-num { color: var(--accent); font-weight: 700; font-size: 13px; }
+  .week-pill .num { font-size: 14px; font-weight: 800; }
 
-  /* ─── Stats Row ─── */
+  /* ─── Stats ─── */
   .stats {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin-bottom: 14px;
+    gap: 10px;
+    margin-bottom: 16px;
   }
   .stat {
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: 10px;
-    padding: 10px 8px;
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 6px 12px;
     text-align: center;
-  }
-  .stat-value {
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-    line-height: 1.2;
-  }
-  .stat-value.green { color: var(--green); }
-  .stat-value.blue { color: var(--accent); }
-  .stat-value.amber { color: var(--amber); }
-  .stat-label {
-    font-size: 9px;
-    color: var(--text-dim);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-top: 2px;
-  }
-
-  /* ─── Task Bar ─── */
-  .task-bar-section {
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: 10px;
-    padding: 12px 14px;
-    margin-bottom: 14px;
-  }
-  .tb-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
-  }
-  .tb-title {
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--text-dim);
-    font-weight: 600;
-  }
-  .tb-count {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text);
-  }
-  .tb-count span { color: var(--text-dim); font-weight: 400; }
-  .tb-track {
-    width: 100%;
-    height: 10px;
-    background: var(--ring-track);
-    border-radius: 5px;
     overflow: hidden;
   }
-  .tb-fill {
-    height: 100%;
-    border-radius: 5px;
-    background: linear-gradient(90deg, #3b82f6, #22c55e);
-    transition: width 1s ease;
-    width: 0%;
+  .stat::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 20%; right: 20%;
+    height: 2px;
+    border-radius: 0 0 2px 2px;
+  }
+  .stat.s-blue::before { background: linear-gradient(90deg, transparent, var(--blue), transparent); }
+  .stat.s-green::before { background: linear-gradient(90deg, transparent, var(--green), transparent); }
+  .stat.s-default::before { background: linear-gradient(90deg, transparent, var(--text-secondary), transparent); }
+  .stat.s-amber::before { background: linear-gradient(90deg, transparent, var(--amber), transparent); }
+  .stat-value {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.5px;
+  }
+  .stat.s-blue .stat-value { color: var(--blue); }
+  .stat.s-green .stat-value { color: var(--green); }
+  .stat.s-amber .stat-value { color: var(--amber); }
+  .stat.s-default .stat-value { color: var(--text); }
+  .stat-label {
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-top: 6px;
   }
 
-  /* ─── Calendar ─── */
-  .cal-card {
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: 12px;
-    padding: 14px;
+  /* ─── Progress Bar ─── */
+  .progress-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
   }
-  .cal-top {
+  .prog-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 10px;
   }
-  .cal-month {
-    font-size: 12px;
-    font-weight: 600;
+  .prog-title {
+    font-size: 10px;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
+    color: var(--text-secondary);
   }
-  .cal-year { font-size: 12px; color: var(--text-dim); }
+  .prog-nums {
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .prog-nums .done { color: var(--green); }
+  .prog-nums .sep { color: var(--text-muted); font-weight: 400; }
+  .prog-track {
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+  }
+  .prog-track::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.03);
+    pointer-events: none;
+  }
+  .prog-fill {
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, var(--blue), var(--green));
+    box-shadow: 0 0 12px rgba(61,220,132,0.2);
+    transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 0%;
+    position: relative;
+  }
+  .prog-fill::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 20px; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3));
+    border-radius: 10px;
+  }
+
+  /* ─── Calendar ─── */
+  .cal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+  }
+  .cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .cal-month {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .cal-year {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
   .cal-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    gap: 2px;
+    gap: 1px;
     text-align: center;
   }
   .cal-dow {
-    font-size: 9px;
+    font-size: 10px;
+    font-weight: 700;
     color: var(--text-muted);
     text-transform: uppercase;
-    padding: 4px 0;
-    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 6px 0 10px;
   }
   .cal-cell {
     position: relative;
-    font-size: 11px;
-    padding: 5px 0;
-    color: var(--text-dim);
-    border-radius: 6px;
+    font-size: 12px;
     font-weight: 400;
+    color: var(--text-muted);
+    padding: 7px 0;
+    border-radius: 8px;
+    transition: background 0.2s;
   }
-  .cal-cell.has-tasks { color: var(--text); font-weight: 500; }
+  .cal-cell.has-tasks {
+    color: var(--text);
+    font-weight: 500;
+  }
+  .cal-cell.past { opacity: 0.4; }
   .cal-cell.today {
-    background: var(--accent);
     color: #fff;
     font-weight: 700;
-    box-shadow: 0 0 12px var(--accent-glow);
+    background: linear-gradient(135deg, var(--blue), #4f72e8);
+    box-shadow: 0 2px 16px rgba(91,156,246,0.3), 0 0 0 1px rgba(91,156,246,0.2);
   }
   .cal-dot {
     position: absolute;
-    bottom: 1px;
+    bottom: 2px;
     left: 50%;
     transform: translateX(-50%);
-    width: 3px; height: 3px;
-    border-radius: 50%;
-    background: var(--accent);
+    height: 3px;
+    border-radius: 3px;
+    background: var(--blue);
+    opacity: 0.6;
   }
-  .cal-cell.today .cal-dot { background: rgba(255,255,255,0.6); }
-  .cal-dot.dense { width: 5px; background: #60a5fa; }
-  .cal-dot.heavy { width: 7px; background: #818cf8; }
+  .cal-dot.light { width: 3px; }
+  .cal-dot.medium { width: 6px; opacity: 0.7; background: var(--purple); }
+  .cal-dot.heavy { width: 10px; opacity: 0.8; background: linear-gradient(90deg, var(--blue), var(--purple)); }
+  .cal-cell.today .cal-dot { background: rgba(255,255,255,0.5); opacity: 1; }
 
+  /* ─── Footer ─── */
   .footer {
     text-align: center;
-    padding: 10px 0 2px;
+    padding: 14px 0 4px;
     font-size: 9px;
+    font-weight: 500;
     color: var(--text-muted);
-    letter-spacing: 0.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
   }
 
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(8px); }
+  /* Animations */
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  .header { animation: fadeUp 0.5s ease; }
-  .stats { animation: fadeUp 0.5s ease 0.05s both; }
-  .task-bar-section { animation: fadeUp 0.5s ease 0.1s both; }
-  .cal-card { animation: fadeUp 0.5s ease 0.15s both; }
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 2px 16px rgba(91,156,246,0.3), 0 0 0 1px rgba(91,156,246,0.2); }
+    50% { box-shadow: 0 2px 20px rgba(91,156,246,0.4), 0 0 0 1px rgba(91,156,246,0.3); }
+  }
+  .cal-cell.today { animation: glow 3s ease-in-out infinite; }
+  .header { animation: slideUp 0.5s ease both; }
+  .stats { animation: slideUp 0.5s ease 0.06s both; }
+  .progress-section { animation: slideUp 0.5s ease 0.12s both; }
+  .cal { animation: slideUp 0.5s ease 0.18s both; }
 </style>
 </head>
 <body>
@@ -241,9 +318,9 @@
     var weekNum = Math.ceil(((now - jan4) / 86400000 + jan4.getDay() + 1) / 7);
     return {
       updated: now.toISOString(),
-      summary: { total: 0, done: 0, not_started: 0, overdue: 0, pct: 0, backlog: 0 },
-      today: { date: now.toISOString().split('T')[0], total: 0, done: 0 },
-      week: { number: weekNum, progress_pct: Math.round(((dow + 1) / 7) * 100) },
+      summary: { total: 0, done: 0, overdue: 0, backlog: 0 },
+      today: { total: 0, done: 0 },
+      week: { number: weekNum },
       calendar_dots: {}
     };
   }
@@ -254,37 +331,46 @@
     var todayMonth = now.getMonth();
     var todayYear = now.getFullYear();
     var dayName = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][now.getDay()];
-
     var todayTotal = data.today.total || 0;
     var todayDone = data.today.done || 0;
     var todayPct = todayTotal > 0 ? Math.round((todayDone / todayTotal) * 100) : 0;
+    var left = todayTotal - todayDone;
 
     // Calendar
     var firstDay = new Date(todayYear, todayMonth, 1);
     var lastDay = new Date(todayYear, todayMonth + 1, 0);
     var startOffset = (firstDay.getDay() + 6) % 7;
     var dots = data.calendar_dots || {};
-
     var calCells = '';
     for (var i = 0; i < startOffset; i++) calCells += '<div class="cal-cell"></div>';
     for (var d = 1; d <= lastDay.getDate(); d++) {
       var dateStr = todayYear + '-' + String(todayMonth + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
       var count = dots[dateStr] || 0;
       var isToday = d === todayDate;
-      var dotClass = count > 10 ? 'heavy' : count > 3 ? 'dense' : '';
+      var isPast = d < todayDate;
+      var dotSize = count > 8 ? 'heavy' : count > 3 ? 'medium' : 'light';
       var cls = 'cal-cell';
       if (isToday) cls += ' today';
+      else if (isPast) cls += ' past';
       if (count > 0) cls += ' has-tasks';
       calCells += '<div class="' + cls + '">' + d +
-        (count > 0 ? '<span class="cal-dot ' + dotClass + '"></span>' : '') + '</div>';
+        (count > 0 ? '<span class="cal-dot ' + dotSize + '"></span>' : '') + '</div>';
     }
 
-    var overdueHtml = data.summary.overdue > 0
-      ? '<div class="stat"><div class="stat-value amber">' + data.summary.overdue + '</div><div class="stat-label">Overdue</div></div>'
-      : '<div class="stat"><div class="stat-value" style="color:var(--text-dim)">' + (data.summary.backlog || 0) + '</div><div class="stat-label">Backlog</div></div>';
+    // 4th stat: overdue or backlog
+    var fourthStat;
+    if (data.summary.overdue > 0) {
+      fourthStat = '<div class="stat s-amber"><div class="stat-value">' + data.summary.overdue + '</div><div class="stat-label">Overdue</div></div>';
+    } else {
+      fourthStat = '<div class="stat s-default"><div class="stat-value">' + (data.summary.backlog || 0) + '</div><div class="stat-label">Backlog</div></div>';
+    }
 
     var updatedDate = data.updated ? new Date(data.updated) : null;
-    var updatedStr = updatedDate ? updatedDate.getHours() + ':' + String(updatedDate.getMinutes()).padStart(2, '0') : 'live';
+    var h = updatedDate ? updatedDate.getHours() : 0;
+    var m = updatedDate ? String(updatedDate.getMinutes()).padStart(2, '0') : '00';
+    var ampm = h >= 12 ? 'pm' : 'am';
+    var h12 = h % 12 || 12;
+    var updatedStr = updatedDate ? h12 + ':' + m + ' ' + ampm : 'now';
 
     document.getElementById('app').innerHTML =
       '<div class="header">' +
@@ -292,47 +378,47 @@
           '<div class="header-day">' + dayName + '</div>' +
           '<div class="header-date">' + MONTHS[todayMonth] + ' ' + todayDate + '</div>' +
         '</div>' +
-        '<div class="header-badge"><span>W</span><span class="wk-num">' + data.week.number + '</span></div>' +
+        '<div class="week-pill"><span>W</span><span class="num">' + data.week.number + '</span></div>' +
       '</div>' +
 
       '<div class="stats">' +
-        '<div class="stat"><div class="stat-value blue">' + todayTotal + '</div><div class="stat-label">Today</div></div>' +
-        '<div class="stat"><div class="stat-value green">' + todayDone + '</div><div class="stat-label">Done</div></div>' +
-        '<div class="stat"><div class="stat-value">' + (todayTotal - todayDone) + '</div><div class="stat-label">Left</div></div>' +
-        overdueHtml +
+        '<div class="stat s-blue"><div class="stat-value">' + todayTotal + '</div><div class="stat-label">Today</div></div>' +
+        '<div class="stat s-green"><div class="stat-value">' + todayDone + '</div><div class="stat-label">Done</div></div>' +
+        '<div class="stat s-default"><div class="stat-value">' + left + '</div><div class="stat-label">Left</div></div>' +
+        fourthStat +
       '</div>' +
 
-      '<div class="task-bar-section">' +
-        '<div class="tb-header">' +
-          '<div class="tb-title">Today\'s Progress</div>' +
-          '<div class="tb-count">' + todayDone + '<span>/' + todayTotal + '</span></div>' +
+      '<div class="progress-section">' +
+        '<div class="prog-header">' +
+          '<div class="prog-title">Today\u2019s Progress</div>' +
+          '<div class="prog-nums"><span class="done">' + todayDone + '</span><span class="sep"> / ' + todayTotal + '</span></div>' +
         '</div>' +
-        '<div class="tb-track"><div class="tb-fill" id="taskBar"></div></div>' +
+        '<div class="prog-track"><div class="prog-fill" id="progBar"></div></div>' +
       '</div>' +
 
-      '<div class="cal-card">' +
-        '<div class="cal-top">' +
+      '<div class="cal">' +
+        '<div class="cal-header">' +
           '<div class="cal-month">' + MONTHS[todayMonth] + '</div>' +
           '<div class="cal-year">' + todayYear + '</div>' +
         '</div>' +
         '<div class="cal-grid">' +
-          DAYS.map(function(d) { return '<div class="cal-dow">' + d[0] + '</div>'; }).join('') +
+          DAYS.map(function(d) { return '<div class="cal-dow">' + d.charAt(0) + '</div>'; }).join('') +
           calCells +
         '</div>' +
       '</div>' +
 
-      '<div class="footer">Updated ' + updatedStr + '</div>';
+      '<div class="footer">Synced ' + updatedStr + '</div>';
 
     requestAnimationFrame(function() {
       setTimeout(function() {
-        var tb = document.getElementById('taskBar');
-        if (tb) tb.style.width = todayPct + '%';
-      }, 300);
+        var bar = document.getElementById('progBar');
+        if (bar) bar.style.width = todayPct + '%';
+      }, 400);
     });
   }
 
-  loadData().then(function(data) { render(data || getBasicData()); });
-  setInterval(function() { loadData().then(function(data) { if(data) render(data); }); }, 300000);
+  loadData().then(function(d) { render(d || getBasicData()); });
+  setInterval(function() { loadData().then(function(d) { if(d) render(d); }); }, 300000);
 })();
 </script>
 </body>
