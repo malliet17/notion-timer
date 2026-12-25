@@ -55,8 +55,8 @@
   }
   .header-date {
     font-family: 'DM Serif Display', Georgia, serif;
-    font-size: 20px;
-    font-weight: 400;
+    font-size: 24px;
+    font-weight: 700;
     color: var(--accent);
     letter-spacing: 0.3px;
     text-transform: lowercase;
@@ -296,9 +296,7 @@
         (count > 0 ? '<span class="cal-dot ' + dotSize + '"></span>' : '') + '</div>';
     }
 
-    var overdueHtml = overdue > 0
-      ? '<div class="prog-overdue">' + overdue + ' overdue</div>'
-      : '';
+    // overdue handled inline
 
     var updatedDate = data.updated ? new Date(data.updated) : null;
     var h = updatedDate ? updatedDate.getHours() : 0;
@@ -310,15 +308,15 @@
     document.getElementById('app').innerHTML =
       '<div class="header">' +
         '<div class="header-date">' + dayName + ', ' + MONTHS[todayMonth].substring(0,3) + ' ' + todayDate + '</div>' +
-        '<div class="header-week">Week ' + data.week.number + '</div>' +
+        '<div class="header-week">week ' + data.week.number + '</div>' +
       '</div>' +
 
       '<div class="progress-card">' +
         '<div class="prog-row">' +
           '<div class="prog-left">' +
-            '<div class="prog-title">Today</div>' +
+            '<div class="prog-title">☀️ Today</div>' +
             '<div class="prog-count"><span class="done">' + todayDone + '</span> / ' + todayTotal + '</div>' +
-            overdueHtml +
+            (overdue > 0 ? '<div class="prog-overdue">⚠️ ' + overdue + ' overdue</div>' : '') +
           '</div>' +
           '<div class="prog-pct">' + todayPct + '%</div>' +
         '</div>' +
@@ -327,7 +325,7 @@
 
       '<div class="cal">' +
         '<div class="cal-header">' +
-          '<div class="cal-month">' + MONTHS[todayMonth] + '</div>' +
+          '<div class="cal-month">📅 ' + MONTHS[todayMonth] + '</div>' +
           '<div class="cal-year">' + todayYear + '</div>' +
         '</div>' +
         '<div class="cal-grid">' +
@@ -336,7 +334,7 @@
         '</div>' +
       '</div>' +
 
-      '<div class="footer">Synced ' + updatedStr + '</div>';
+      '<div class="footer">🔄 synced ' + updatedStr + '</div>';
 
     requestAnimationFrame(function() {
       setTimeout(function() {
