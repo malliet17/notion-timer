@@ -1,45 +1,61 @@
 #!/bin/bash
 # Queries Notion task database and generates task-data.json for the dashboard widget
-# Run via cron/automation every 30 min
+# Run via cron/automation every 10 min
 set -euo pipefail
 
 NOTION_KEY=$(cat ~/.config/notion/api_key)
-DATA_SOURCE="f5bb3a76-a1bd-4dd9-9ae1-a9896102ca12"
+DATABASE_ID="b32f493a-6d3d-4e28-afc4-aae1b27da82a"
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 OUTPUT="$REPO_DIR/task-data.json"
-TMPFILE=$(mktemp)
 
-# Fetch task data from Notion
-HTTP_CODE=$(curl -s -o "$TMPFILE" -w "%{http_code}" -X POST "https://api.notion.com/v1/data_sources/$DATA_SOURCE/query" \
-  -H "Authorization: Bearer $NOTION_KEY" \
-  -H "Notion-Version: 2025-09-03" \
-  -H "Content-Type: application/json" \
-  -d '{"page_size": 100}')
-
-if [ "$HTTP_CODE" != "200" ]; then
-  echo "ERROR: Notion API returned HTTP $HTTP_CODE" >&2
-  cat "$TMPFILE" >&2
-  rm -f "$TMPFILE"
-  exit 1
-fi
-
-# Process into dashboard JSON
-python3 -I - "$TMPFILE" "$OUTPUT" << 'PYEOF'
-import json, sys
+# Fetch all pages (with pagination) and process into dashboard JSON
+python3 -I - "$NOTION_KEY" "$DATABASE_ID" "$OUTPUT" << 'PYEOF'
+import json, sys, urllib.request, urllib.error
 from datetime import date, timedelta, datetime, timezone
 
-tmpfile, output = sys.argv[1], sys.argv[2]
-with open(tmpfile) as f:
-    raw = json.load(f)
+api_key, db_id, output = sys.argv[1], sys.argv[2], sys.argv[3]
 
-results = raw.get('results', [])
+def notion_query(cursor=None):
+    body = {"page_size": 100}
+    if cursor:
+        body["start_cursor"] = cursor
+    data = json.dumps(body).encode()
+    req = urllib.request.Request(
+        f"https://api.notion.com/v1/databases/{db_id}/query",
+        data=data,
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Notion-Version": "2022-06-28",
+            "Content-Type": "application/json"
+        },
+        method="POST"
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            return json.loads(resp.read())
+    except urllib.error.HTTPError as e:
+        body = e.read().decode()
+        print(f"ERROR: Notion API returned HTTP {e.code}", file=sys.stderr)
+        print(body, file=sys.stderr)
+        sys.exit(1)
+
+# Paginate through all results
+all_results = []
+cursor = None
+while True:
+    page = notion_query(cursor)
+    all_results.extend(page.get("results", []))
+    if not page.get("has_more"):
+        break
+    cursor = page.get("next_cursor")
+
 today = date.today()
 today_str = today.isoformat()
 dow = today.weekday()
 week_start = today - timedelta(days=dow)
 
 tasks = []
-for r in results:
+for r in all_results:
     props = r.get('properties', {})
     t = {'name': '', 'status': '', 'focus': '', 'date': '', 'urgency': ''}
     for pn, pv in props.items():
@@ -64,7 +80,7 @@ for r in results:
 total = len(tasks)
 done = sum(1 for t in tasks if t['status'] == 'Done')
 not_started = sum(1 for t in tasks if t['status'] == 'Not Started')
-in_progress = sum(1 for t in tasks if t['status'] == 'In Progress')
+in_progress = sum(1 for t in tasks if t['status'] in ('In Progress', 'In progress'))
 backlog = sum(1 for t in tasks if t['status'] == 'Backlog')
 overdue = sum(1 for t in tasks if t['date'] and t['date'] < today_str and t['status'] not in ('Done', 'Archive'))
 
@@ -124,8 +140,6 @@ with open(output, 'w') as f:
 
 print(f"Generated {output}: {len(tasks)} tasks, {done} done, {len(today_tasks)} today")
 PYEOF
-
-rm -f "$TMPFILE"
 
 # Commit and push if changed
 cd "$REPO_DIR"
