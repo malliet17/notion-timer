@@ -8,17 +8,17 @@
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
-    --bg: #0a0a0c;
-    --surface: rgba(255,255,255,0.025);
-    --border: rgba(255,255,255,0.05);
-    --text: #f0f0f3;
-    --text-secondary: #8b8b96;
-    --text-muted: #44444d;
-    --blue: #5b9cf6;
-    --blue-dim: rgba(91,156,246,0.12);
-    --green: #3ddc84;
-    --amber: #ffb84d;
-    --purple: #a78bfa;
+    --bg: #1c1916;
+    --surface: rgba(210,190,170,0.045);
+    --border: rgba(210,190,170,0.08);
+    --text: #ede5dc;
+    --text-secondary: #a0937f;
+    --text-muted: #5e5347;
+    --accent: #c9a87c;
+    --accent-dim: rgba(201,168,124,0.12);
+    --warm: #d4856a;
+    --warm-dim: rgba(212,133,106,0.12);
+    --caution: #c9865c;
   }
   body {
     background: var(--bg);
@@ -29,10 +29,10 @@
   body::before {
     content: '';
     position: fixed;
-    top: -40%; left: -20%;
-    width: 140%; height: 80%;
-    background: radial-gradient(ellipse at 30% 50%, rgba(91,156,246,0.04) 0%, transparent 60%),
-                radial-gradient(ellipse at 70% 30%, rgba(61,220,132,0.03) 0%, transparent 50%);
+    top: -30%; left: -10%;
+    width: 120%; height: 70%;
+    background: radial-gradient(ellipse at 40% 40%, rgba(201,168,124,0.04) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 60%, rgba(212,133,106,0.03) 0%, transparent 50%);
     pointer-events: none;
   }
   .dashboard {
@@ -41,7 +41,7 @@
     width: 100%;
     max-width: 620px;
     margin: 0 auto;
-    padding: 18px 20px 10px;
+    padding: 20px 20px 10px;
   }
 
   /* ─── Header ─── */
@@ -49,35 +49,49 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
+  }
+  .header-left {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .header-num {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .header-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .header-month {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--text);
   }
   .header-day {
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--text-secondary);
     text-transform: uppercase;
     letter-spacing: 2px;
-    margin-bottom: 2px;
-  }
-  .header-date {
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: -1px;
-    background: linear-gradient(135deg, var(--text) 40%, var(--text-secondary));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
   }
   .week-pill {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    background: var(--blue-dim);
-    border: 1px solid rgba(91,156,246,0.15);
+    background: var(--accent-dim);
+    border: 1px solid rgba(201,168,124,0.15);
     border-radius: 20px;
-    padding: 4px 12px;
+    padding: 5px 12px;
     font-size: 11px;
     font-weight: 600;
-    color: var(--blue);
+    color: var(--accent);
     letter-spacing: 0.5px;
   }
   .week-pill .num { font-size: 14px; font-weight: 800; }
@@ -113,16 +127,16 @@
     font-weight: 600;
     color: var(--text-secondary);
   }
-  .prog-count .done { color: var(--green); }
+  .prog-count .done { color: var(--accent); }
   .prog-overdue {
     display: inline-flex;
     align-items: center;
     gap: 4px;
     font-size: 10px;
     font-weight: 600;
-    color: var(--amber);
-    background: rgba(255,184,77,0.1);
-    border: 1px solid rgba(255,184,77,0.15);
+    color: var(--caution);
+    background: rgba(201,134,92,0.1);
+    border: 1px solid rgba(201,134,92,0.15);
     border-radius: 10px;
     padding: 2px 8px;
   }
@@ -130,22 +144,20 @@
     font-size: 18px;
     font-weight: 800;
     letter-spacing: -0.5px;
-    background: linear-gradient(90deg, var(--blue), var(--green));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--accent);
   }
   .prog-track {
     width: 100%;
     height: 7px;
-    background: rgba(255,255,255,0.04);
+    background: rgba(210,190,170,0.06);
     border-radius: 10px;
     overflow: hidden;
   }
   .prog-fill {
     height: 100%;
     border-radius: 10px;
-    background: linear-gradient(90deg, var(--blue), var(--green));
-    box-shadow: 0 0 10px rgba(61,220,132,0.2);
+    background: linear-gradient(90deg, var(--accent), var(--warm));
+    box-shadow: 0 0 10px rgba(201,168,124,0.15);
     transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
     width: 0%;
     position: relative;
@@ -155,7 +167,7 @@
     position: absolute;
     top: 0; right: 0;
     width: 16px; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3));
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2));
     border-radius: 10px;
   }
 
@@ -176,6 +188,7 @@
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.5px;
+    color: var(--text);
   }
   .cal-year {
     font-size: 12px;
@@ -208,12 +221,12 @@
     color: var(--text);
     font-weight: 500;
   }
-  .cal-cell.past { opacity: 0.4; }
+  .cal-cell.past { opacity: 0.35; }
   .cal-cell.today {
-    color: #fff;
+    color: var(--bg);
     font-weight: 700;
-    background: linear-gradient(135deg, var(--blue), #4f72e8);
-    box-shadow: 0 2px 16px rgba(91,156,246,0.3), 0 0 0 1px rgba(91,156,246,0.2);
+    background: var(--accent);
+    box-shadow: 0 2px 14px rgba(201,168,124,0.3), 0 0 0 1px rgba(201,168,124,0.2);
     animation: glow 3s ease-in-out infinite;
   }
   .cal-dot {
@@ -223,13 +236,12 @@
     transform: translateX(-50%);
     height: 3px;
     border-radius: 3px;
-    background: var(--blue);
-    opacity: 0.6;
+    opacity: 0.5;
   }
-  .cal-dot.light { width: 3px; }
-  .cal-dot.medium { width: 6px; opacity: 0.7; background: var(--purple); }
-  .cal-dot.heavy { width: 10px; opacity: 0.8; background: linear-gradient(90deg, var(--blue), var(--purple)); }
-  .cal-cell.today .cal-dot { background: rgba(255,255,255,0.5); opacity: 1; }
+  .cal-dot.light { width: 3px; background: var(--accent); }
+  .cal-dot.medium { width: 6px; opacity: 0.6; background: var(--warm); }
+  .cal-dot.heavy { width: 10px; opacity: 0.7; background: linear-gradient(90deg, var(--accent), var(--warm)); }
+  .cal-cell.today .cal-dot { background: rgba(28,25,22,0.4); opacity: 1; }
 
   .footer {
     text-align: center;
@@ -246,8 +258,8 @@
     to { opacity: 1; transform: translateY(0); }
   }
   @keyframes glow {
-    0%, 100% { box-shadow: 0 2px 16px rgba(91,156,246,0.3), 0 0 0 1px rgba(91,156,246,0.2); }
-    50% { box-shadow: 0 2px 20px rgba(91,156,246,0.4), 0 0 0 1px rgba(91,156,246,0.3); }
+    0%, 100% { box-shadow: 0 2px 14px rgba(201,168,124,0.3), 0 0 0 1px rgba(201,168,124,0.2); }
+    50% { box-shadow: 0 2px 18px rgba(201,168,124,0.4), 0 0 0 1px rgba(201,168,124,0.3); }
   }
   .header { animation: slideUp 0.5s ease both; }
   .progress-card { animation: slideUp 0.5s ease 0.08s both; }
@@ -274,7 +286,7 @@
     var weekNum = Math.ceil(((now - jan4) / 86400000 + jan4.getDay() + 1) / 7);
     return {
       updated: now.toISOString(),
-      summary: { total: 0, done: 0, overdue: 0 },
+      summary: { overdue: 0 },
       today: { total: 0, done: 0 },
       week: { number: weekNum },
       calendar_dots: {}
@@ -292,7 +304,6 @@
     var todayPct = todayTotal > 0 ? Math.round((todayDone / todayTotal) * 100) : 0;
     var overdue = data.summary.overdue || 0;
 
-    // Calendar
     var firstDay = new Date(todayYear, todayMonth, 1);
     var lastDay = new Date(todayYear, todayMonth + 1, 0);
     var startOffset = (firstDay.getDay() + 6) % 7;
@@ -314,7 +325,7 @@
     }
 
     var overdueHtml = overdue > 0
-      ? '<div class="prog-overdue">\u26a0 ' + overdue + ' overdue</div>'
+      ? '<div class="prog-overdue">' + overdue + ' overdue</div>'
       : '';
 
     var updatedDate = data.updated ? new Date(data.updated) : null;
@@ -326,9 +337,12 @@
 
     document.getElementById('app').innerHTML =
       '<div class="header">' +
-        '<div>' +
-          '<div class="header-day">' + dayName + '</div>' +
-          '<div class="header-date">' + MONTHS[todayMonth] + ' ' + todayDate + '</div>' +
+        '<div class="header-left">' +
+          '<div class="header-num">' + todayDate + '</div>' +
+          '<div class="header-text">' +
+            '<div class="header-month">' + MONTHS[todayMonth] + '</div>' +
+            '<div class="header-day">' + dayName + '</div>' +
+          '</div>' +
         '</div>' +
         '<div class="week-pill"><span>W</span><span class="num">' + data.week.number + '</span></div>' +
       '</div>' +
