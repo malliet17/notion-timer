@@ -6,9 +6,7 @@
 <title>Command Center</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-  
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  
   :root {
     --bg: #111113;
     --card: rgba(255,255,255,0.03);
@@ -22,7 +20,6 @@
     --amber: #f59e0b;
     --ring-track: #27272a;
   }
-  
   body {
     background: var(--bg);
     color: var(--text);
@@ -30,60 +27,48 @@
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
-  
   .dashboard {
     max-width: 420px;
     margin: 0 auto;
-    padding: 20px 16px;
+    padding: 20px 16px 12px;
   }
-  
+
   /* ─── Hero: Ring + Date ─── */
   .hero {
     display: flex;
     align-items: center;
     gap: 24px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
-  
   .ring-container {
     position: relative;
-    width: 110px;
-    height: 110px;
+    width: 100px;
+    height: 100px;
     flex-shrink: 0;
   }
-  
   .ring-svg {
     transform: rotate(-90deg);
-    width: 110px;
-    height: 110px;
+    width: 100px;
+    height: 100px;
   }
-  
-  .ring-track {
-    fill: none;
-    stroke: var(--ring-track);
-    stroke-width: 8;
-  }
-  
+  .ring-track { fill: none; stroke: var(--ring-track); stroke-width: 8; }
   .ring-fill {
     fill: none;
     stroke: url(#ring-gradient);
     stroke-width: 8;
     stroke-linecap: round;
-    stroke-dasharray: 282.7;
-    stroke-dashoffset: 282.7;
+    stroke-dasharray: 257;
+    stroke-dashoffset: 257;
     transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1);
   }
-  
   .ring-center {
     position: absolute;
-    top: 50%;
-    left: 50%;
+    top: 50%; left: 50%;
     transform: translate(-50%, -50%);
     text-align: center;
   }
-  
   .ring-pct {
-    font-size: 26px;
+    font-size: 24px;
     font-weight: 700;
     letter-spacing: -1px;
     line-height: 1;
@@ -91,7 +76,6 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
-  
   .ring-label {
     font-size: 10px;
     color: var(--text-dim);
@@ -99,27 +83,21 @@
     letter-spacing: 1px;
     margin-top: 2px;
   }
-  
-  .hero-info {
-    flex: 1;
-  }
-  
+  .hero-info { flex: 1; }
   .hero-day {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 500;
     color: var(--text-dim);
     text-transform: uppercase;
     letter-spacing: 1.5px;
     margin-bottom: 2px;
   }
-  
   .hero-date {
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 600;
     letter-spacing: -0.5px;
     margin-bottom: 8px;
   }
-  
   .hero-week {
     display: inline-flex;
     align-items: center;
@@ -133,21 +111,15 @@
     font-weight: 500;
     letter-spacing: 0.5px;
   }
-  
-  .hero-week .wk-num {
-    color: var(--accent);
-    font-weight: 700;
-    font-size: 13px;
-  }
-  
+  .hero-week .wk-num { color: var(--accent); font-weight: 700; font-size: 13px; }
+
   /* ─── Stats Row ─── */
   .stats {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 8px;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
   }
-  
   .stat {
     background: var(--card);
     border: 1px solid var(--card-border);
@@ -155,18 +127,15 @@
     padding: 10px 8px;
     text-align: center;
   }
-  
   .stat-value {
     font-size: 20px;
     font-weight: 700;
     letter-spacing: -0.5px;
     line-height: 1.2;
   }
-  
   .stat-value.green { color: var(--green); }
   .stat-value.blue { color: var(--accent); }
   .stat-value.amber { color: var(--amber); }
-  
   .stat-label {
     font-size: 9px;
     color: var(--text-dim);
@@ -174,23 +143,63 @@
     letter-spacing: 1px;
     margin-top: 2px;
   }
-  
+
+  /* ─── Task Bar ─── */
+  .task-bar-section {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+  }
+  .tb-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .tb-title {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-dim);
+    font-weight: 600;
+  }
+  .tb-count {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .tb-count span { color: var(--text-dim); font-weight: 400; }
+  .tb-track {
+    width: 100%;
+    height: 10px;
+    background: var(--ring-track);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .tb-fill {
+    height: 100%;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #3b82f6, #22c55e);
+    transition: width 1s ease;
+    width: 0%;
+  }
+
   /* ─── Week Timeline ─── */
   .week-timeline {
     background: var(--card);
     border: 1px solid var(--card-border);
     border-radius: 12px;
     padding: 14px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
-  
   .wt-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
-  
   .wt-title {
     font-size: 10px;
     text-transform: uppercase;
@@ -198,23 +207,13 @@
     color: var(--text-dim);
     font-weight: 600;
   }
-  
-  .wt-pct {
-    font-size: 11px;
-    color: var(--accent);
-    font-weight: 600;
-  }
-  
+  .wt-pct { font-size: 11px; color: var(--accent); font-weight: 600; }
   .wt-days {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 4px;
   }
-  
-  .wt-day {
-    text-align: center;
-  }
-  
+  .wt-day { text-align: center; }
   .wt-day-label {
     font-size: 9px;
     color: var(--text-muted);
@@ -222,80 +221,56 @@
     margin-bottom: 6px;
     font-weight: 500;
   }
-  
   .wt-day-bar {
     width: 100%;
-    height: 32px;
+    height: 28px;
     background: var(--ring-track);
     border-radius: 4px;
     position: relative;
     overflow: hidden;
   }
-  
   .wt-day-fill {
     position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    bottom: 0; left: 0; right: 0;
     background: linear-gradient(180deg, #3b82f6, #2563eb);
     border-radius: 4px;
     transition: height 0.8s ease;
   }
-  
-  .wt-day-fill.done {
-    background: linear-gradient(180deg, #22c55e, #16a34a);
-  }
-  
-  .wt-day.today .wt-day-label {
-    color: var(--accent);
-    font-weight: 700;
-  }
-  
-  .wt-day.today .wt-day-bar {
-    box-shadow: 0 0 0 1.5px var(--accent), 0 0 8px var(--accent-glow);
-  }
-  
+  .wt-day-fill.done { background: linear-gradient(180deg, #22c55e, #16a34a); }
+  .wt-day.today .wt-day-label { color: var(--accent); font-weight: 700; }
+  .wt-day.today .wt-day-bar { box-shadow: 0 0 0 1.5px var(--accent), 0 0 8px var(--accent-glow); }
   .wt-day-count {
     font-size: 9px;
     color: var(--text-dim);
     margin-top: 4px;
     font-weight: 500;
   }
-  
+
   /* ─── Calendar ─── */
   .calendar {
     background: var(--card);
     border: 1px solid var(--card-border);
     border-radius: 12px;
     padding: 14px;
-    margin-bottom: 16px;
   }
-  
   .cal-header {
     display: flex;
     justify-content: space-between;
     margin-bottom: 10px;
   }
-  
   .cal-month {
     font-size: 12px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1px;
   }
-  
-  .cal-year {
-    font-size: 12px;
-    color: var(--text-dim);
-  }
-  
+  .cal-year { font-size: 12px; color: var(--text-dim); }
   .cal-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 2px;
     text-align: center;
   }
-  
   .cal-dow {
     font-size: 9px;
     color: var(--text-muted);
@@ -303,7 +278,6 @@
     padding: 4px 0;
     font-weight: 600;
   }
-  
   .cal-cell {
     position: relative;
     font-size: 11px;
@@ -312,152 +286,52 @@
     border-radius: 6px;
     font-weight: 400;
   }
-  
-  .cal-cell.has-tasks {
-    color: var(--text);
-    font-weight: 500;
-  }
-  
+  .cal-cell.has-tasks { color: var(--text); font-weight: 500; }
   .cal-cell.today {
     background: var(--accent);
     color: #fff;
     font-weight: 700;
     box-shadow: 0 0 12px var(--accent-glow);
   }
-  
   .cal-dot {
     position: absolute;
     bottom: 1px;
     left: 50%;
     transform: translateX(-50%);
-    width: 3px;
-    height: 3px;
+    width: 3px; height: 3px;
     border-radius: 50%;
     background: var(--accent);
   }
-  
   .cal-cell.today .cal-dot { background: rgba(255,255,255,0.6); }
-  
   .cal-dot.dense { width: 5px; background: #60a5fa; }
   .cal-dot.heavy { width: 7px; background: #818cf8; }
-  
-  /* ─── Today's Tasks ─── */
-  .tasks-section {
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: 12px;
-    padding: 14px;
-  }
-  
-  .tasks-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-  }
-  
-  .tasks-title {
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--text-dim);
-    font-weight: 600;
-  }
-  
-  .tasks-count {
-    font-size: 10px;
-    color: var(--accent);
-    font-weight: 600;
-  }
-  
-  .task-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    padding: 6px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.03);
-  }
-  
-  .task-item:last-child { border-bottom: none; }
-  
-  .task-status {
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    border: 1.5px solid var(--text-muted);
-    flex-shrink: 0;
-    margin-top: 1px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 9px;
-  }
-  
-  .task-status.done {
-    border-color: var(--green);
-    background: var(--green);
-    color: #fff;
-  }
-  
-  .task-name {
-    font-size: 12px;
-    color: var(--text);
-    line-height: 1.4;
-    flex: 1;
-  }
-  
-  .task-name.done-text {
-    color: var(--text-dim);
-    text-decoration: line-through;
-    text-decoration-color: var(--text-muted);
-  }
-  
-  .task-focus {
-    font-size: 10px;
-    flex-shrink: 0;
-    opacity: 0.6;
-  }
-  
-  .more-tasks {
-    font-size: 11px;
-    color: var(--text-muted);
-    text-align: center;
-    padding: 8px 0 2px;
-  }
-  
-  /* ─── Footer ─── */
+
   .footer {
     text-align: center;
-    padding: 12px 0 4px;
+    padding: 10px 0 2px;
     font-size: 9px;
     color: var(--text-muted);
     letter-spacing: 0.5px;
   }
-  
-  /* ─── Animations ─── */
+
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  
   .hero { animation: fadeUp 0.6s ease; }
   .stats { animation: fadeUp 0.6s ease 0.1s both; }
+  .task-bar-section { animation: fadeUp 0.6s ease 0.15s both; }
   .week-timeline { animation: fadeUp 0.6s ease 0.2s both; }
   .calendar { animation: fadeUp 0.6s ease 0.3s both; }
-  .tasks-section { animation: fadeUp 0.6s ease 0.4s both; }
 </style>
 </head>
 <body>
-<div class="dashboard" id="app">
-  <!-- Rendered by JS -->
-</div>
-
+<div class="dashboard" id="app"></div>
 <script>
 (function() {
   const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
   const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  
-  // Try to load real data, fall back to computed basics
+
   async function loadData() {
     try {
       const r = await fetch('./task-data.json?_=' + Date.now());
@@ -465,150 +339,97 @@
     } catch(e) {}
     return null;
   }
-  
+
   function getBasicData() {
     const now = new Date();
-    const today = now.toISOString().split('T')[0];
-    const dow = (now.getDay() + 6) % 7; // Monday = 0
-    // ISO week
+    const dow = (now.getDay() + 6) % 7;
     const jan4 = new Date(now.getFullYear(), 0, 4);
     const weekNum = Math.ceil(((now - jan4) / 86400000 + jan4.getDay() + 1) / 7);
     return {
       updated: now.toISOString(),
-      summary: { total: 0, done: 0, not_started: 0, overdue: 0, pct: 0 },
-      today: { date: today, weekday: DAYS[dow], total: 0, done: 0, tasks: [] },
+      summary: { total: 0, done: 0, not_started: 0, overdue: 0, pct: 0, backlog: 0 },
+      today: { date: now.toISOString().split('T')[0], weekday: '', total: 0, done: 0, tasks: [] },
       week: { number: weekNum, progress_pct: Math.round(((dow + 1) / 7) * 100), days: {} },
-      upcoming: [],
-      calendar_dots: {},
-      focus: {}
+      calendar_dots: {}
     };
   }
-  
+
   function render(data) {
     const now = new Date();
     const todayDate = now.getDate();
     const todayMonth = now.getMonth();
     const todayYear = now.getFullYear();
-    const todayStr = data.today.date;
     const dow = (now.getDay() + 6) % 7;
-    
-    // Greeting based on time
-    const hour = now.getHours();
     const dayName = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][now.getDay()];
-    
-    // Ring percentage
+
     const pct = data.summary.pct || 0;
-    const circumference = 282.7;
+    const circumference = 257;
     const offset = circumference - (pct / 100) * circumference;
-    
+
+    // Today task bar
+    const todayTotal = data.today.total || 0;
+    const todayDone = data.today.done || 0;
+    const todayPct = todayTotal > 0 ? Math.round((todayDone / todayTotal) * 100) : 0;
+
     // Week timeline
     const weekStart = new Date(now);
     weekStart.setDate(weekStart.getDate() - dow);
-    let weekHtml = '';
     let maxTasks = 1;
     for (let i = 0; i < 7; i++) {
-      const d = new Date(weekStart);
-      d.setDate(d.getDate() + i);
+      const d = new Date(weekStart); d.setDate(d.getDate() + i);
       const dStr = d.toISOString().split('T')[0];
-      const dayData = (data.week.days || {})[dStr] || { total: 0, done: 0 };
-      if (dayData.total > maxTasks) maxTasks = dayData.total;
+      const dd = (data.week.days || {})[dStr] || { total: 0 };
+      if (dd.total > maxTasks) maxTasks = dd.total;
     }
-    
+    let weekHtml = '';
     for (let i = 0; i < 7; i++) {
-      const d = new Date(weekStart);
-      d.setDate(d.getDate() + i);
+      const d = new Date(weekStart); d.setDate(d.getDate() + i);
       const dStr = d.toISOString().split('T')[0];
-      const dayData = (data.week.days || {})[dStr] || { total: 0, done: 0 };
+      const dd = (data.week.days || {})[dStr] || { total: 0, done: 0 };
       const isToday = i === dow;
-      const fillH = dayData.total > 0 ? Math.max(15, (dayData.total / maxTasks) * 100) : 0;
-      const isDone = dayData.total > 0 && dayData.done === dayData.total;
-      weekHtml += `
-        <div class="wt-day ${isToday ? 'today' : ''}">
-          <div class="wt-day-label">${DAYS[i]}</div>
-          <div class="wt-day-bar">
-            ${dayData.total > 0 ? `<div class="wt-day-fill ${isDone ? 'done' : ''}" style="height:${fillH}%"></div>` : ''}
-          </div>
-          <div class="wt-day-count">${dayData.total || '·'}</div>
-        </div>`;
+      const fillH = dd.total > 0 ? Math.max(15, (dd.total / maxTasks) * 100) : 0;
+      const isDone = dd.total > 0 && dd.done === dd.total;
+      weekHtml += `<div class="wt-day ${isToday?'today':''}">
+        <div class="wt-day-label">${DAYS[i]}</div>
+        <div class="wt-day-bar">${dd.total>0?`<div class="wt-day-fill ${isDone?'done':''}" style="height:${fillH}%"></div>`:''}</div>
+        <div class="wt-day-count">${dd.total||'·'}</div></div>`;
     }
-    
+
     // Calendar
     const firstDay = new Date(todayYear, todayMonth, 1);
     const lastDay = new Date(todayYear, todayMonth + 1, 0);
-    const startOffset = (firstDay.getDay() + 6) % 7; // Monday start
-    const totalDays = lastDay.getDate();
+    const startOffset = (firstDay.getDay() + 6) % 7;
     const dots = data.calendar_dots || {};
-    
     let calCells = '';
-    for (let i = 0; i < startOffset; i++) {
-      calCells += '<div class="cal-cell"></div>';
-    }
-    for (let d = 1; d <= totalDays; d++) {
+    for (let i = 0; i < startOffset; i++) calCells += '<div class="cal-cell"></div>';
+    for (let d = 1; d <= lastDay.getDate(); d++) {
       const dateStr = `${todayYear}-${String(todayMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
       const count = dots[dateStr] || 0;
       const isToday = d === todayDate;
-      let dotClass = '';
-      if (count > 0 && count <= 3) dotClass = '';
-      else if (count > 3 && count <= 10) dotClass = 'dense';
-      else if (count > 10) dotClass = 'heavy';
-      
-      calCells += `<div class="cal-cell ${isToday ? 'today' : ''} ${count > 0 ? 'has-tasks' : ''}">
-        ${d}
-        ${count > 0 ? `<span class="cal-dot ${dotClass}"></span>` : ''}
+      let dotClass = count > 10 ? 'heavy' : count > 3 ? 'dense' : '';
+      calCells += `<div class="cal-cell ${isToday?'today':''} ${count>0?'has-tasks':''}">
+        ${d}${count>0?`<span class="cal-dot ${dotClass}"></span>`:''}
       </div>`;
     }
-    
-    // Today's tasks
-    const todayTasks = data.today.tasks || [];
-    const upcoming = data.upcoming || [];
-    const displayTasks = todayTasks.length > 0 ? todayTasks : upcoming;
-    const taskLabel = todayTasks.length > 0 ? 'today' : 'upcoming';
-    const maxShow = 5;
-    let taskHtml = '';
-    
-    displayTasks.slice(0, maxShow).forEach(t => {
-      const isDone = t.status === 'Done';
-      const focusIcon = t.focus || '';
-      taskHtml += `
-        <div class="task-item">
-          <div class="task-status ${isDone ? 'done' : ''}">${isDone ? '✓' : ''}</div>
-          <div class="task-name ${isDone ? 'done-text' : ''}">${escHtml(t.name)}</div>
-          ${focusIcon ? `<span class="task-focus">${focusIcon.split(' ')[0]}</span>` : ''}
-        </div>`;
-    });
-    
-    if (displayTasks.length > maxShow) {
-      taskHtml += `<div class="more-tasks">+${displayTasks.length - maxShow} more</div>`;
-    }
-    
-    if (displayTasks.length === 0) {
-      taskHtml = `<div class="more-tasks" style="padding:12px 0">No tasks scheduled</div>`;
-    }
-    
-    // Overdue badge
-    const overdueHtml = data.summary.overdue > 0 
+
+    const overdueHtml = data.summary.overdue > 0
       ? `<div class="stat"><div class="stat-value amber">${data.summary.overdue}</div><div class="stat-label">Overdue</div></div>`
-      : `<div class="stat"><div class="stat-value" style="color:var(--text-dim)">${data.summary.backlog || 0}</div><div class="stat-label">Backlog</div></div>`;
-    
-    // Updated time
+      : `<div class="stat"><div class="stat-value" style="color:var(--text-dim)">${data.summary.backlog||0}</div><div class="stat-label">Backlog</div></div>`;
+
     const updatedDate = data.updated ? new Date(data.updated) : null;
-    const updatedStr = updatedDate 
-      ? `${updatedDate.getHours()}:${String(updatedDate.getMinutes()).padStart(2,'0')}`
-      : 'live';
-    
+    const updatedStr = updatedDate ? `${updatedDate.getHours()}:${String(updatedDate.getMinutes()).padStart(2,'0')}` : 'live';
+
     document.getElementById('app').innerHTML = `
       <div class="hero">
         <div class="ring-container">
           <svg class="ring-svg" viewBox="0 0 100 100">
-            <defs>
-              <linearGradient id="ring-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#3b82f6"/>
-                <stop offset="50%" style="stop-color:#6366f1"/>
-                <stop offset="100%" style="stop-color:#22c55e"/>
-              </linearGradient>
-            </defs>
-            <circle class="ring-track" cx="50" cy="50" r="45"/>
-            <circle class="ring-fill" id="ring" cx="50" cy="50" r="45"/>
+            <defs><linearGradient id="ring-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#3b82f6"/>
+              <stop offset="50%" style="stop-color:#6366f1"/>
+              <stop offset="100%" style="stop-color:#22c55e"/>
+            </linearGradient></defs>
+            <circle class="ring-track" cx="50" cy="50" r="41"/>
+            <circle class="ring-fill" id="ring" cx="50" cy="50" r="41"/>
           </svg>
           <div class="ring-center">
             <div class="ring-pct">${pct}%</div>
@@ -618,31 +439,25 @@
         <div class="hero-info">
           <div class="hero-day">${dayName}</div>
           <div class="hero-date">${MONTHS[todayMonth]} ${todayDate}</div>
-          <div class="hero-week">
-            <span>WEEK</span>
-            <span class="wk-num">${data.week.number}</span>
-            <span>·</span>
-            <span>${data.week.progress_pct}%</span>
-          </div>
+          <div class="hero-week"><span>WEEK</span><span class="wk-num">${data.week.number}</span><span>·</span><span>${data.week.progress_pct}%</span></div>
         </div>
       </div>
-      
+
       <div class="stats">
-        <div class="stat">
-          <div class="stat-value blue">${data.today.total}</div>
-          <div class="stat-label">Today</div>
-        </div>
-        <div class="stat">
-          <div class="stat-value green">${data.today.done}</div>
-          <div class="stat-label">Done</div>
-        </div>
-        <div class="stat">
-          <div class="stat-value">${data.today.total - data.today.done}</div>
-          <div class="stat-label">Left</div>
-        </div>
+        <div class="stat"><div class="stat-value blue">${todayTotal}</div><div class="stat-label">Today</div></div>
+        <div class="stat"><div class="stat-value green">${todayDone}</div><div class="stat-label">Done</div></div>
+        <div class="stat"><div class="stat-value">${todayTotal - todayDone}</div><div class="stat-label">Left</div></div>
         ${overdueHtml}
       </div>
-      
+
+      <div class="task-bar-section">
+        <div class="tb-header">
+          <div class="tb-title">Today's Progress</div>
+          <div class="tb-count">${todayDone}<span>/${todayTotal}</span></div>
+        </div>
+        <div class="tb-track"><div class="tb-fill" id="taskBar"></div></div>
+      </div>
+
       <div class="week-timeline">
         <div class="wt-header">
           <div class="wt-title">This Week</div>
@@ -650,52 +465,32 @@
         </div>
         <div class="wt-days">${weekHtml}</div>
       </div>
-      
+
       <div class="calendar">
         <div class="cal-header">
           <div class="cal-month">${MONTHS[todayMonth]}</div>
           <div class="cal-year">${todayYear}</div>
         </div>
         <div class="cal-grid">
-          ${DAYS.map(d => `<div class="cal-dow">${d[0]}</div>`).join('')}
+          ${DAYS.map(d=>`<div class="cal-dow">${d[0]}</div>`).join('')}
           ${calCells}
         </div>
       </div>
-      
-      <div class="tasks-section">
-        <div class="tasks-header">
-          <div class="tasks-title">${taskLabel}</div>
-          <div class="tasks-count">${displayTasks.length} tasks</div>
-        </div>
-        ${taskHtml}
-      </div>
-      
-      <div class="footer">Updated ${updatedStr}</div>
-    `;
-    
-    // Animate ring
+
+      <div class="footer">Updated ${updatedStr}</div>`;
+
     requestAnimationFrame(() => {
       setTimeout(() => {
         document.getElementById('ring').style.strokeDashoffset = offset;
+        document.getElementById('taskBar').style.width = todayPct + '%';
       }, 300);
     });
   }
-  
-  function escHtml(s) {
-    const d = document.createElement('div');
-    d.textContent = s;
-    return d.innerHTML;
-  }
-  
-  // Boot
-  loadData().then(data => {
-    render(data || getBasicData());
-  });
-  
-  // Refresh every 5 min
-  setInterval(() => {
-    loadData().then(data => { if (data) render(data); });
-  }, 300000);
+
+  function escHtml(s) { const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+
+  loadData().then(data => render(data || getBasicData()));
+  setInterval(() => { loadData().then(data => { if(data) render(data); }); }, 300000);
 })();
 </script>
 </body>
