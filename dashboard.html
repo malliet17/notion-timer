@@ -10,31 +10,22 @@
   :root {
     --bg: #0a0a0c;
     --surface: rgba(255,255,255,0.025);
-    --surface-hover: rgba(255,255,255,0.045);
     --border: rgba(255,255,255,0.05);
-    --border-lit: rgba(255,255,255,0.08);
     --text: #f0f0f3;
     --text-secondary: #8b8b96;
     --text-muted: #44444d;
     --blue: #5b9cf6;
     --blue-dim: rgba(91,156,246,0.12);
     --green: #3ddc84;
-    --green-dim: rgba(61,220,132,0.12);
     --amber: #ffb84d;
-    --amber-dim: rgba(255,184,77,0.12);
     --purple: #a78bfa;
-    --purple-dim: rgba(167,139,250,0.10);
-    --grad-start: #5b9cf6;
-    --grad-end: #3ddc84;
   }
   body {
     background: var(--bg);
     color: var(--text);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
-    min-height: 100vh;
   }
-  /* Subtle ambient glow */
   body::before {
     content: '';
     position: fixed;
@@ -43,7 +34,6 @@
     background: radial-gradient(ellipse at 30% 50%, rgba(91,156,246,0.04) 0%, transparent 60%),
                 radial-gradient(ellipse at 70% 30%, rgba(61,220,132,0.03) 0%, transparent 50%);
     pointer-events: none;
-    z-index: 0;
   }
   .dashboard {
     position: relative;
@@ -58,7 +48,7 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    margin-bottom: 22px;
+    margin-bottom: 24px;
   }
   .header-day {
     font-size: 11px;
@@ -92,65 +82,19 @@
   }
   .week-pill .num { font-size: 14px; font-weight: 800; }
 
-  /* ─── Stats ─── */
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-  .stat {
-    position: relative;
+  /* ─── Progress ─── */
+  .progress-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 14px 6px 12px;
-    text-align: center;
-    overflow: hidden;
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
   }
-  .stat::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 20%; right: 20%;
-    height: 2px;
-    border-radius: 0 0 2px 2px;
-  }
-  .stat.s-blue::before { background: linear-gradient(90deg, transparent, var(--blue), transparent); }
-  .stat.s-green::before { background: linear-gradient(90deg, transparent, var(--green), transparent); }
-  .stat.s-default::before { background: linear-gradient(90deg, transparent, var(--text-secondary), transparent); }
-  .stat.s-amber::before { background: linear-gradient(90deg, transparent, var(--amber), transparent); }
-  .stat-value {
-    font-size: 22px;
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.5px;
-  }
-  .stat.s-blue .stat-value { color: var(--blue); }
-  .stat.s-green .stat-value { color: var(--green); }
-  .stat.s-amber .stat-value { color: var(--amber); }
-  .stat.s-default .stat-value { color: var(--text); }
-  .stat-label {
-    font-size: 9px;
-    font-weight: 600;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 1.2px;
-    margin-top: 6px;
-  }
-
-  /* ─── Progress Bar ─── */
-  .progress-section {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 14px 16px;
-    margin-bottom: 16px;
-  }
-  .prog-header {
+  .prog-row-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 10px;
+    margin-bottom: 4px;
   }
   .prog-title {
     font-size: 10px;
@@ -159,12 +103,38 @@
     letter-spacing: 1.5px;
     color: var(--text-secondary);
   }
-  .prog-nums {
-    font-size: 13px;
-    font-weight: 700;
+  .prog-pct {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, var(--blue), var(--green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
-  .prog-nums .done { color: var(--green); }
-  .prog-nums .sep { color: var(--text-muted); font-weight: 400; }
+  .prog-row-mid {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .prog-count {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+  .prog-count .done { color: var(--green); }
+  .prog-overdue {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--amber);
+    background: rgba(255,184,77,0.1);
+    border: 1px solid rgba(255,184,77,0.15);
+    border-radius: 10px;
+    padding: 2px 8px;
+  }
   .prog-track {
     width: 100%;
     height: 8px;
@@ -172,14 +142,6 @@
     border-radius: 10px;
     overflow: hidden;
     position: relative;
-  }
-  .prog-track::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 10px;
-    border: 1px solid rgba(255,255,255,0.03);
-    pointer-events: none;
   }
   .prog-fill {
     height: 100%;
@@ -243,7 +205,6 @@
     color: var(--text-muted);
     padding: 7px 0;
     border-radius: 8px;
-    transition: background 0.2s;
   }
   .cal-cell.has-tasks {
     color: var(--text);
@@ -255,6 +216,7 @@
     font-weight: 700;
     background: linear-gradient(135deg, var(--blue), #4f72e8);
     box-shadow: 0 2px 16px rgba(91,156,246,0.3), 0 0 0 1px rgba(91,156,246,0.2);
+    animation: glow 3s ease-in-out infinite;
   }
   .cal-dot {
     position: absolute;
@@ -271,7 +233,6 @@
   .cal-dot.heavy { width: 10px; opacity: 0.8; background: linear-gradient(90deg, var(--blue), var(--purple)); }
   .cal-cell.today .cal-dot { background: rgba(255,255,255,0.5); opacity: 1; }
 
-  /* ─── Footer ─── */
   .footer {
     text-align: center;
     padding: 14px 0 4px;
@@ -282,7 +243,6 @@
     text-transform: uppercase;
   }
 
-  /* Animations */
   @keyframes slideUp {
     from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: translateY(0); }
@@ -291,11 +251,9 @@
     0%, 100% { box-shadow: 0 2px 16px rgba(91,156,246,0.3), 0 0 0 1px rgba(91,156,246,0.2); }
     50% { box-shadow: 0 2px 20px rgba(91,156,246,0.4), 0 0 0 1px rgba(91,156,246,0.3); }
   }
-  .cal-cell.today { animation: glow 3s ease-in-out infinite; }
   .header { animation: slideUp 0.5s ease both; }
-  .stats { animation: slideUp 0.5s ease 0.06s both; }
-  .progress-section { animation: slideUp 0.5s ease 0.12s both; }
-  .cal { animation: slideUp 0.5s ease 0.18s both; }
+  .progress-card { animation: slideUp 0.5s ease 0.08s both; }
+  .cal { animation: slideUp 0.5s ease 0.16s both; }
 </style>
 </head>
 <body>
@@ -334,7 +292,7 @@
     var todayTotal = data.today.total || 0;
     var todayDone = data.today.done || 0;
     var todayPct = todayTotal > 0 ? Math.round((todayDone / todayTotal) * 100) : 0;
-    var left = todayTotal - todayDone;
+    var overdue = data.summary.overdue || 0;
 
     // Calendar
     var firstDay = new Date(todayYear, todayMonth, 1);
@@ -357,13 +315,9 @@
         (count > 0 ? '<span class="cal-dot ' + dotSize + '"></span>' : '') + '</div>';
     }
 
-    // 4th stat: overdue or backlog
-    var fourthStat;
-    if (data.summary.overdue > 0) {
-      fourthStat = '<div class="stat s-amber"><div class="stat-value">' + data.summary.overdue + '</div><div class="stat-label">Overdue</div></div>';
-    } else {
-      fourthStat = '<div class="stat s-default"><div class="stat-value">' + (data.summary.backlog || 0) + '</div><div class="stat-label">Backlog</div></div>';
-    }
+    var overdueHtml = overdue > 0
+      ? '<div class="prog-overdue">\u26a0 ' + overdue + ' overdue</div>'
+      : '';
 
     var updatedDate = data.updated ? new Date(data.updated) : null;
     var h = updatedDate ? updatedDate.getHours() : 0;
@@ -381,17 +335,14 @@
         '<div class="week-pill"><span>W</span><span class="num">' + data.week.number + '</span></div>' +
       '</div>' +
 
-      '<div class="stats">' +
-        '<div class="stat s-blue"><div class="stat-value">' + todayTotal + '</div><div class="stat-label">Today</div></div>' +
-        '<div class="stat s-green"><div class="stat-value">' + todayDone + '</div><div class="stat-label">Done</div></div>' +
-        '<div class="stat s-default"><div class="stat-value">' + left + '</div><div class="stat-label">Left</div></div>' +
-        fourthStat +
-      '</div>' +
-
-      '<div class="progress-section">' +
-        '<div class="prog-header">' +
+      '<div class="progress-card">' +
+        '<div class="prog-row-top">' +
           '<div class="prog-title">Today\u2019s Progress</div>' +
-          '<div class="prog-nums"><span class="done">' + todayDone + '</span><span class="sep"> / ' + todayTotal + '</span></div>' +
+          '<div class="prog-pct">' + todayPct + '%</div>' +
+        '</div>' +
+        '<div class="prog-row-mid">' +
+          '<div class="prog-count"><span class="done">' + todayDone + '</span> / ' + todayTotal + ' tasks</div>' +
+          overdueHtml +
         '</div>' +
         '<div class="prog-track"><div class="prog-fill" id="progBar"></div></div>' +
       '</div>' +
