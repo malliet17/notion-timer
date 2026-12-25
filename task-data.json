@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-25T09:12:04Z",
+  "updated": "2026-12-25T09:22:04Z",
   "summary": {
     "total": 675,
     "done": 590,
-    "not_started": 36,
-    "in_progress": 1,
+    "not_started": 35,
+    "in_progress": 2,
     "backlog": 32,
     "overdue": 0,
     "pct": 87
@@ -12,21 +12,16 @@
   "today": {
     "date": "2026-12-25",
     "weekday": "Friday",
-    "total": 8,
+    "total": 7,
     "done": 0,
     "tasks": [
-      {
-        "name": "Document technical architecture doc for the agent",
-        "status": "Not Started",
-        "focus": "\u270d\ufe0f write"
-      },
       {
         "name": "Draft Commercialization Agent technical design doc of current state",
         "status": "Not Started",
         "focus": "\u270d\ufe0f write"
       },
       {
-        "name": "Draft decision doc of L7 sync recommendation",
+        "name": "Draft technical architecture doc for the agent",
         "status": "Not Started",
         "focus": "\u270d\ufe0f write"
       },
@@ -36,9 +31,9 @@
         "focus": "\u270d\ufe0f write"
       },
       {
-        "name": "Find 1\u20132 Product Transition supporting documents",
-        "status": "Not Started",
-        "focus": "\ud83d\udd0d review"
+        "name": "Finalize decision doc of L7 sync recommendation",
+        "status": "In progress",
+        "focus": "\u270d\ufe0f write"
       },
       {
         "name": "Get multi-partition usage data incl. private marketing",
@@ -78,7 +73,7 @@
         "done": 3
       },
       "2026-12-25": {
-        "total": 8,
+        "total": 7,
         "done": 0
       },
       "2026-12-26": {
@@ -145,7 +140,7 @@
     "2026-12-24": 7,
     "2026-12-28": 8,
     "2026-12-18": 5,
-    "2026-12-25": 8,
+    "2026-12-25": 7,
     "2026-12-22": 1,
     "2026-12-30": 5,
     "2026-12-21": 2,
@@ -153,7 +148,7 @@
     "2027-01-02": 1,
     "2026-12-26": 10,
     "2026-12-11": 105,
-    "2026-12-29": 4,
+    "2026-12-29": 5,
     "2026-11-11": 13,
     "2026-11-25": 16,
     "2026-12-03": 21,
