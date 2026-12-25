@@ -1,33 +1,36 @@
 #!/bin/bash
 # Queries Notion task database and generates task-data.json for the dashboard widget
 # Run via cron/automation every 30 min
-
 set -euo pipefail
 
 NOTION_KEY=$(cat ~/.config/notion/api_key)
 DATA_SOURCE="f5bb3a76-a1bd-4dd9-9ae1-a9896102ca12"
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 OUTPUT="$REPO_DIR/task-data.json"
+TMPFILE=$(mktemp)
 
-# Query all tasks
-RESPONSE=$(curl -s -X POST "https://api.notion.com/v1/data_sources/$DATA_SOURCE/query" \
+# Fetch task data from Notion
+curl -s -X POST "https://api.notion.com/v1/data_sources/$DATA_SOURCE/query" \
   -H "Authorization: Bearer $NOTION_KEY" \
   -H "Notion-Version: 2025-09-03" \
   -H "Content-Type: application/json" \
-  -d '{"page_size": 100}')
+  -d '{"page_size": 100}' > "$TMPFILE"
 
-# Generate JSON data file
-python3 -c "
+# Process into dashboard JSON
+python3 -I << 'PYEOF' "$TMPFILE" "$OUTPUT"
 import json, sys
-from datetime import date, timedelta, datetime
+from datetime import date, timedelta, datetime, timezone
 
-raw = json.loads('''$RESPONSE''')
+tmpfile, output = sys.argv[1], sys.argv[2]
+with open(tmpfile) as f:
+    raw = json.load(f)
+
 results = raw.get('results', [])
 today = date.today()
 today_str = today.isoformat()
-week_start = today - timedelta(days=today.weekday())
+dow = today.weekday()
+week_start = today - timedelta(days=dow)
 
-# Parse all tasks
 tasks = []
 for r in results:
     props = r.get('properties', {})
@@ -51,59 +54,42 @@ for r in results:
             t['urgency'] = s.get('name', '') if s else ''
     tasks.append(t)
 
-# Overall summary
 total = len(tasks)
 done = sum(1 for t in tasks if t['status'] == 'Done')
 not_started = sum(1 for t in tasks if t['status'] == 'Not Started')
 in_progress = sum(1 for t in tasks if t['status'] == 'In Progress')
 backlog = sum(1 for t in tasks if t['status'] == 'Backlog')
+overdue = sum(1 for t in tasks if t['date'] and t['date'] < today_str and t['status'] not in ('Done', 'Archive'))
 
-# Today
-today_tasks = [t for t in tasks if t['date'] == today_str]
+today_tasks = sorted(
+    [t for t in tasks if t['date'] == today_str],
+    key=lambda x: (x['status'] != 'Done', x['name'])
+)
 today_done = sum(1 for t in today_tasks if t['status'] == 'Done')
 
-# This week
 week_days = {}
 for i in range(7):
     d = (week_start + timedelta(days=i)).isoformat()
     day_tasks = [t for t in tasks if t['date'] == d]
-    week_days[d] = {
-        'total': len(day_tasks),
-        'done': sum(1 for t in day_tasks if t['status'] == 'Done')
-    }
+    week_days[d] = {'total': len(day_tasks), 'done': sum(1 for t in day_tasks if t['status'] == 'Done')}
 
-# Calendar dots (task density per day)
 cal_dots = {}
 for t in tasks:
     if t['date']:
         cal_dots[t['date']] = cal_dots.get(t['date'], 0) + 1
 
-# Upcoming (next 7 days, not done)
 upcoming = []
-for i in range(8):
+for i in range(1, 8):
     d = (today + timedelta(days=i)).isoformat()
     for t in tasks:
-        if t['date'] == d and t['status'] != 'Done' and t['status'] != 'Archive':
+        if t['date'] == d and t['status'] not in ('Done', 'Archive'):
             upcoming.append({'name': t['name'], 'date': d, 'focus': t['focus'], 'status': t['status']})
 
-# Overdue
-overdue = sum(1 for t in tasks if t['date'] and t['date'] < today_str and t['status'] not in ('Done', 'Archive'))
-
-# Focus breakdown
-focus_counts = {}
-for t in tasks:
-    if t['focus']:
-        focus_counts[t['focus']] = focus_counts.get(t['focus'], 0) + 1
-
 data = {
-    'updated': datetime.utcnow().isoformat() + 'Z',
+    'updated': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
     'summary': {
-        'total': total,
-        'done': done,
-        'not_started': not_started,
-        'in_progress': in_progress,
-        'backlog': backlog,
-        'overdue': overdue,
+        'total': total, 'done': done, 'not_started': not_started,
+        'in_progress': in_progress, 'backlog': backlog, 'overdue': overdue,
         'pct': round(done / total * 100) if total > 0 else 0
     },
     'today': {
@@ -115,27 +101,29 @@ data = {
     },
     'week': {
         'number': today.isocalendar()[1],
-        'year': today.year,
-        'progress_pct': round(((today.weekday() + 1) / 7) * 100),
+        'progress_pct': round(((dow + 1) / 7) * 100),
         'days': week_days
     },
     'upcoming': upcoming[:8],
-    'calendar_dots': cal_dots,
-    'focus': focus_counts
+    'calendar_dots': cal_dots
 }
 
-print(json.dumps(data, indent=2))
-" > "$OUTPUT"
+with open(output, 'w') as f:
+    json.dump(data, f, indent=2)
+    f.write('\n')
 
-echo "Updated $OUTPUT at $(date)"
+print(f"Generated {output}: {len(tasks)} tasks, {done} done, {len(today_tasks)} today")
+PYEOF
 
-# Auto-commit and push if in a git repo
+rm -f "$TMPFILE"
+
+# Commit and push if changed
 cd "$REPO_DIR"
-if git diff --quiet "$OUTPUT" 2>/dev/null; then
-  echo "No changes to task-data.json"
+if git diff --quiet task-data.json 2>/dev/null; then
+  echo "No changes"
 else
   git add task-data.json
-  git commit -m "Update task data $(date +%Y-%m-%dT%H:%M)" --no-verify
-  git push origin main
-  echo "Pushed updated task-data.json"
+  git commit -m "Update task data $(date +%H:%M)" --no-verify -q
+  git push origin main -q
+  echo "Pushed"
 fi
