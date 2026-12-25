@@ -1,37 +1,22 @@
 {
-  "updated": "2026-12-25T06:19:29Z",
+  "updated": "2026-12-25T08:43:15Z",
   "summary": {
     "total": 100,
     "done": 64,
-    "not_started": 30,
+    "not_started": 26,
     "in_progress": 0,
-    "backlog": 3,
-    "overdue": 2,
+    "backlog": 2,
+    "overdue": 0,
     "pct": 64
   },
   "today": {
     "date": "2026-12-25",
     "weekday": "Friday",
-    "total": 10,
-    "done": 3,
+    "total": 4,
+    "done": 0,
     "tasks": [
       {
-        "name": "Draft weekly Commercialization Agent status report",
-        "status": "Done",
-        "focus": "\u270d\ufe0f write"
-      },
-      {
-        "name": "Review calendar and task list",
-        "status": "Done",
-        "focus": "\ud83e\udde0 think"
-      },
-      {
-        "name": "Update weekly project overview",
-        "status": "Done",
-        "focus": "\u270d\ufe0f write"
-      },
-      {
-        "name": "Draft one-page April L7 no-sync recommendation",
+        "name": "Draft decision doc of L7 sync recommendation",
         "status": "Not Started",
         "focus": "\u270d\ufe0f write"
       },
@@ -41,27 +26,12 @@
         "focus": "\ud83e\udde0 think"
       },
       {
-        "name": "Prepare January transition docs for Marc 1:1",
-        "status": "Not Started",
-        "focus": "\u270d\ufe0f write"
-      },
-      {
         "name": "Process and organize December recordings",
         "status": "Not Started",
         "focus": "\u26a1 quick"
       },
       {
         "name": "Read Omkar's CAgent document; note takeaways",
-        "status": "Not Started",
-        "focus": "\ud83d\udd0d review"
-      },
-      {
-        "name": "Review Kingpin March 30 goal; add gaps",
-        "status": "Not Started",
-        "focus": "\ud83e\udde0 think"
-      },
-      {
-        "name": "Submit Berlin trip refund request",
         "status": "Not Started",
         "focus": "\ud83d\udd0d review"
       }
@@ -84,15 +54,15 @@
         "done": 0
       },
       "2026-12-24": {
-        "total": 3,
-        "done": 0
-      },
-      "2026-12-25": {
-        "total": 10,
+        "total": 7,
         "done": 3
       },
+      "2026-12-25": {
+        "total": 4,
+        "done": 0
+      },
       "2026-12-26": {
-        "total": 9,
+        "total": 10,
         "done": 0
       },
       "2026-12-27": {
@@ -109,21 +79,27 @@
       "status": "Not Started"
     },
     {
-      "name": "2027 Vision Board",
+      "name": "Create 2027 vision board",
       "date": "2026-12-26",
       "focus": "\ud83e\udde0 think",
       "status": "Not Started"
     },
     {
-      "name": "2027 Goals",
+      "name": "Draft 2027 personal and professional goals",
       "date": "2026-12-26",
       "focus": "\ud83e\udde0 think",
       "status": "Not Started"
     },
     {
-      "name": "Update finances",
+      "name": "Reconcile personal finance accounts",
       "date": "2026-12-26",
       "focus": "\u26a1 quick",
+      "status": "Not Started"
+    },
+    {
+      "name": "Submit Berlin trip refund request",
+      "date": "2026-12-26",
+      "focus": "\ud83d\udd0d review",
       "status": "Not Started"
     },
     {
@@ -143,25 +119,19 @@
       "date": "2026-12-26",
       "focus": "\u26a1 quick",
       "status": "Not Started"
-    },
-    {
-      "name": "Archive old Google Drive content and remove duplicates",
-      "date": "2026-12-26",
-      "focus": "\u26a1 quick",
-      "status": "Not Started"
     }
   ],
   "calendar_dots": {
-    "2026-12-25": 10,
-    "2026-12-28": 5,
+    "2026-12-24": 7,
+    "2026-12-28": 6,
     "2026-12-18": 5,
+    "2026-12-25": 4,
     "2026-12-22": 1,
-    "2026-12-24": 3,
     "2026-12-30": 3,
     "2026-12-21": 1,
     "2026-12-16": 2,
     "2027-01-02": 1,
-    "2026-12-26": 9,
+    "2026-12-26": 10,
     "2026-12-11": 35,
     "2026-12-29": 2,
     "2026-11-11": 3,
@@ -175,6 +145,5 @@
     "2026-12-31": 1,
     "2026-11-18": 1,
     "2026-11-13": 1
-  },
-  "focus": {}
+  }
 }
