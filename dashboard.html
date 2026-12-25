@@ -48,43 +48,21 @@
   .header {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
     margin-bottom: 16px;
   }
-  .header-left {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
   .header-date {
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: -0.3px;
-    color: var(--text);
-    line-height: 1.2;
-  }
-  .header-day {
-    font-size: 11px;
+    font-size: 15px;
     font-weight: 500;
-    color: var(--text-secondary);
-    text-transform: uppercase;
-    letter-spacing: 2.5px;
+    color: var(--text);
+    letter-spacing: 0.2px;
   }
-  .week-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    background: var(--accent-dim);
-    border: 1px solid rgba(192,160,144,0.12);
-    border-radius: 20px;
-    padding: 5px 11px;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--accent);
+  .header-week {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
     letter-spacing: 0.5px;
-    margin-top: 2px;
   }
-  .week-pill .num { font-size: 13px; font-weight: 700; }
 
   /* ─── Progress ─── */
   .progress-card {
@@ -326,11 +304,8 @@
 
     document.getElementById('app').innerHTML =
       '<div class="header">' +
-        '<div class="header-left">' +
-          '<div class="header-date">' + MONTHS[todayMonth] + ' ' + todayDate + '</div>' +
-          '<div class="header-day">' + dayName + '</div>' +
-        '</div>' +
-        '<div class="week-pill"><span>W</span><span class="num">' + data.week.number + '</span></div>' +
+        '<div class="header-date">' + dayName.substring(0,3) + ', ' + MONTHS[todayMonth].substring(0,3) + ' ' + todayDate + '</div>' +
+        '<div class="header-week">W' + data.week.number + '</div>' +
       '</div>' +
 
       '<div class="progress-card">' +
