@@ -9,8 +9,8 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
     --bg: #191716;
-    --surface: rgba(190,170,158,0.05);
-    --border: rgba(190,170,158,0.08);
+    --surface: #242019;
+    --border: rgba(190,170,158,0.12);
     --text: #e4dbd2;
     --text-secondary: #9a8e82;
     --text-muted: #584f49;
@@ -52,7 +52,7 @@
     margin-bottom: 16px;
   }
   .header-date {
-    font-size: 15px;
+    font-size: 18px;
     font-weight: 500;
     color: var(--accent);
     letter-spacing: 0.2px;
@@ -117,7 +117,7 @@
   .prog-track {
     width: 100%;
     height: 7px;
-    background: rgba(190,170,158,0.06);
+    background: rgba(190,170,158,0.12);
     border-radius: 10px;
     overflow: hidden;
   }
@@ -193,8 +193,8 @@
   .cal-cell.today {
     color: #fff;
     font-weight: 700;
-    background: var(--accent);
-    box-shadow: 0 2px 12px rgba(192,160,144,0.25), 0 0 0 1px rgba(192,160,144,0.15);
+    background: var(--warm);
+    box-shadow: 0 2px 12px rgba(184,136,136,0.3), 0 0 0 1px rgba(184,136,136,0.15);
     animation: glow 3s ease-in-out infinite;
   }
   .cal-dot {
@@ -226,8 +226,8 @@
     to { opacity: 1; transform: translateY(0); }
   }
   @keyframes glow {
-    0%, 100% { box-shadow: 0 2px 12px rgba(192,160,144,0.25), 0 0 0 1px rgba(192,160,144,0.15); }
-    50% { box-shadow: 0 2px 16px rgba(192,160,144,0.35), 0 0 0 1px rgba(192,160,144,0.2); }
+    0%, 100% { box-shadow: 0 2px 12px rgba(184,136,136,0.3), 0 0 0 1px rgba(184,136,136,0.15); }
+    50% { box-shadow: 0 2px 16px rgba(184,136,136,0.4), 0 0 0 1px rgba(184,136,136,0.2); }
   }
   .header { animation: slideUp 0.5s ease both; }
   .progress-card { animation: slideUp 0.5s ease 0.08s both; }
