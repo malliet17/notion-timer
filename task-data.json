@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T10:42:51Z",
+  "updated": "2026-12-25T11:17:05Z",
   "summary": {
     "total": 675,
     "done": 590,
@@ -16,23 +16,23 @@
     "done": 0,
     "tasks": [
       {
+        "name": "Draft CAgent experience and user journey document",
+        "status": "In progress",
+        "focus": "\u270d\ufe0f write"
+      },
+      {
         "name": "Draft Commercialization Agent technical design doc of current state",
         "status": "Not Started",
         "focus": "\u270d\ufe0f write"
       },
       {
+        "name": "Draft decision doc of L7 sync recommendation",
+        "status": "In progress",
+        "focus": "\u270d\ufe0f write"
+      },
+      {
         "name": "Draft technical architecture doc for the agent",
         "status": "Not Started",
-        "focus": "\u270d\ufe0f write"
-      },
-      {
-        "name": "Finalize CAgent experience and user journey document",
-        "status": "In progress",
-        "focus": "\u270d\ufe0f write"
-      },
-      {
-        "name": "Finalize decision doc of L7 sync recommendation",
-        "status": "In progress",
         "focus": "\u270d\ufe0f write"
       },
       {
