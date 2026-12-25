@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1e1e1e;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+.dash{width:92%;max-width:420px;margin:12px auto;display:flex;flex-direction:column;gap:14px}
+
+/* ── Calendar ── */
+.cal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.cal-month{font-size:13px;font-weight:600;color:#9b9b9b;letter-spacing:1.5px;text-transform:uppercase}
+.cal-year{font-size:11px;color:#555}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;text-align:center}
+.cal-dow{font-size:9px;color:#555;padding:2px 0;font-weight:600;letter-spacing:0.5px}
+.cal-day{font-size:11px;color:#666;padding:3px 0;border-radius:50%;line-height:1;display:flex;align-items:center;justify-content:center;width:28px;height:28px;margin:0 auto}
+.cal-day.today{background:#5b8fb9;color:#fff;font-weight:700}
+.cal-day.past{color:#888}
+.cal-day.empty{visibility:hidden}
+
+/* ── Week progress ── */
+.week-row{display:flex;align-items:center;gap:10px}
+.week-label{font-size:11px;font-weight:600;color:#9b9b9b;letter-spacing:1px;white-space:nowrap;min-width:52px}
+.week-bar-bg{flex:1;height:6px;background:rgba(155,155,155,.15);border-radius:3px;overflow:hidden}
+.week-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#5b8fb9,#7ec8e3);transition:width .4s ease}
+.week-pct{font-size:10px;color:#555;min-width:28px;text-align:right}
+.week-days{display:flex;justify-content:space-between;margin-top:3px;padding:0 62px 0 62px}
+.week-day{font-size:9px;color:#444;font-weight:500}
+.week-day.done{color:#7ec8e3}
+.week-day.now{color:#fff;font-weight:700}
+
+/* ── Divider ── */
+.sep{height:1px;background:rgba(155,155,155,.1);margin:2px 0}
+
+/* ── Task counter ── */
+.task-row{display:flex;align-items:center;justify-content:space-between}
+.task-left{display:flex;align-items:center;gap:8px}
+.task-label{font-size:11px;color:#9b9b9b;letter-spacing:1px;text-transform:uppercase;font-weight:600}
+.task-nums{font-size:15px;font-weight:700;color:#fff}
+.task-nums span{color:#555;font-weight:400}
+.task-bar-bg{flex:1;height:6px;background:rgba(155,155,155,.15);border-radius:3px;overflow:hidden;margin:0 12px}
+.task-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#4a9eff,#6bb5ff);transition:width .3s ease}
+.task-bar-fill.complete{background:linear-gradient(90deg,#22c55e,#4ade80)}
+.task-actions{display:flex;gap:6px;align-items:center}
+.tbtn{width:28px;height:28px;border-radius:50%;border:none;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .1s,background .15s;line-height:1}
+.tbtn:active{transform:scale(.9)}
+.tbtn-do{background:#4a9eff;color:#fff;width:32px;height:32px;font-size:18px}
+.tbtn-do:hover{background:#5eaaff}
+.tbtn-do.done-all{background:#22c55e}
+.tbtn-undo{background:#2a2a2a;color:#777;font-size:14px}
+.tbtn-undo:hover{background:#333}
+.task-target{display:flex;align-items:center;gap:4px;margin-top:4px;justify-content:flex-end}
+.task-target button{width:20px;height:20px;border-radius:50%;border:1px solid #333;background:transparent;color:#666;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.task-target button:hover{border-color:#555;color:#999}
+.task-target-val{font-size:10px;color:#555;min-width:14px;text-align:center}
+.task-target-label{font-size:9px;color:#444;letter-spacing:0.5px;text-transform:uppercase}
+.task-complete-tag{font-size:10px;color:#22c55e;letter-spacing:1px;font-weight:600;display:none}
+</style>
+</head>
+<body>
+<div class="dash">
+  <!-- Calendar -->
+  <div>
+    <div class="cal-header">
+      <span class="cal-month" id="calMonth"></span>
+      <span class="cal-year" id="calYear"></span>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- Week progress -->
+  <div>
+    <div class="week-row">
+      <span class="week-label" id="weekLabel"></span>
+      <div class="week-bar-bg"><div class="week-bar-fill" id="weekFill"></div></div>
+      <span class="week-pct" id="weekPct"></span>
+    </div>
+    <div class="week-days" id="weekDays"></div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- Task counter -->
+  <div>
+    <div class="task-row">
+      <div class="task-left">
+        <span class="task-label">Tasks</span>
+        <span class="task-nums"><span id="tDone">0</span><span>/</span><span id="tTotal">8</span></span>
+      </div>
+      <div class="task-bar-bg" style="flex:1;margin:0 10px"><div class="task-bar-fill" id="tBar"></div></div>
+      <div class="task-actions">
+        <button class="tbtn tbtn-undo" id="tUndo" title="Undo">−</button>
+        <button class="tbtn tbtn-do" id="tDo" title="Done">✓</button>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+      <span class="task-complete-tag" id="tDoneTag">✦ ALL DONE</span>
+      <div class="task-target">
+        <span class="task-target-label">target</span>
+        <button id="tTargetDn">−</button>
+        <span class="task-target-val" id="tTargetVal">8</span>
+        <button id="tTargetUp">+</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const now = new Date();
+
+  /* ── Calendar ── */
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('calMonth').textContent = months[now.getMonth()];
+  document.getElementById('calYear').textContent = now.getFullYear();
+
+  const grid = document.getElementById('calGrid');
+  const dows = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  dows.forEach(d => {
+    const el = document.createElement('div');
+    el.className = 'cal-dow';
+    el.textContent = d;
+    grid.appendChild(el);
+  });
+
+  const year = now.getFullYear(), month = now.getMonth();
+  const firstDay = new Date(year, month, 1);
+  const lastDay = new Date(year, month + 1, 0).getDate();
+  const todayDate = now.getDate();
+  // Monday-start offset
+  let startOffset = (firstDay.getDay() + 6) % 7;
+
+  for (let i = 0; i < startOffset; i++) {
+    const el = document.createElement('div');
+    el.className = 'cal-day empty';
+    el.textContent = '';
+    grid.appendChild(el);
+  }
+
+  for (let d = 1; d <= lastDay; d++) {
+    const el = document.createElement('div');
+    el.className = 'cal-day';
+    el.textContent = d;
+    if (d === todayDate) el.classList.add('today');
+    else if (d < todayDate) el.classList.add('past');
+    grid.appendChild(el);
+  }
+
+  /* ── Week progress ── */
+  const jsDay = now.getDay();
+  const monIdx = (jsDay + 6) % 7;
+  function getWeek(d) {
+    const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    const day = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - day);
+    const yStart = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    return Math.ceil((((t - yStart) / 864e5) + 1) / 7);
+  }
+  document.getElementById('weekLabel').textContent = 'WEEK ' + getWeek(now);
+  const hour = now.getHours() + now.getMinutes() / 60;
+  const weekPct = Math.min(100, Math.round((monIdx + Math.min(1, hour / 24)) / 7 * 100));
+  document.getElementById('weekPct').textContent = weekPct + '%';
+  document.getElementById('weekFill').style.width = weekPct + '%';
+
+  const daysEl = document.getElementById('weekDays');
+  ['M','T','W','T','F','S','S'].forEach((d, i) => {
+    const span = document.createElement('span');
+    span.textContent = d;
+    span.className = 'week-day';
+    if (i < monIdx) span.classList.add('done');
+    if (i === monIdx) span.classList.add('now');
+    daysEl.appendChild(span);
+  });
+
+  /* ── Task counter ── */
+  const KEY = 'dashTaskV1';
+  const today = () => new Date().toISOString().split('T')[0];
+
+  function load() {
+    try {
+      const d = JSON.parse(localStorage.getItem(KEY));
+      if (d && d.date === today()) return d;
+      return { date: today(), done: 0, target: d ? d.target : 8 };
+    } catch(e) { return { date: today(), done: 0, target: 8 }; }
+  }
+  function save(d) { localStorage.setItem(KEY, JSON.stringify(d)); }
+
+  let data = load();
+  const $done = document.getElementById('tDone');
+  const $total = document.getElementById('tTotal');
+  const $bar = document.getElementById('tBar');
+  const $targetVal = document.getElementById('tTargetVal');
+  const $doneTag = document.getElementById('tDoneTag');
+  const $doBtn = document.getElementById('tDo');
+
+  function render() {
+    $done.textContent = data.done;
+    $total.textContent = data.target;
+    $targetVal.textContent = data.target;
+    const pct = data.target > 0 ? Math.round((data.done / data.target) * 100) : 0;
+    $bar.style.width = Math.min(pct, 100) + '%';
+    if (data.done >= data.target && data.target > 0) {
+      $bar.classList.add('complete');
+      $doneTag.style.display = 'inline';
+      $doBtn.classList.add('done-all');
+    } else {
+      $bar.classList.remove('complete');
+      $doneTag.style.display = 'none';
+      $doBtn.classList.remove('done-all');
+    }
+  }
+
+  document.getElementById('tDo').onclick = () => { data.done++; data.date = today(); save(data); render(); };
+  document.getElementById('tUndo').onclick = () => { if (data.done > 0) { data.done--; save(data); render(); } };
+  document.getElementById('tTargetUp').onclick = () => { data.target++; save(data); render(); };
+  document.getElementById('tTargetDn').onclick = () => { if (data.target > 1) { data.target--; save(data); render(); } };
+
+  setInterval(() => {
+    if (data.date !== today()) {
+      data = { date: today(), done: 0, target: data.target };
+      save(data);
+      render();
+    }
+  }, 60000);
+
+  render();
+})();
+</script>
+</body>
+</html>
