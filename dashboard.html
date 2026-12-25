@@ -8,19 +8,19 @@
   @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700;800&display=swap');
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
-    --bg: #191716;
-    --surface: #242019;
-    --border: rgba(190,170,158,0.12);
-    --text: #e4dbd2;
-    --text-secondary: #9a8e82;
-    --text-muted: #584f49;
-    --accent: #c0a090;
-    --accent-dim: rgba(192,160,144,0.10);
-    --warm: #b88888;
-    --warm-dim: rgba(184,136,136,0.10);
-    --mauve: #a08898;
-    --mauve-dim: rgba(160,136,152,0.15);
-    --caution: #c08870;
+    --bg: #161618;
+    --surface: #1e1e23;
+    --border: rgba(170,165,180,0.10);
+    --text: #e2dfe6;
+    --text-secondary: #8e8a92;
+    --text-muted: #504d58;
+    --accent: #c4a0a4;
+    --accent-dim: rgba(196,160,164,0.10);
+    --warm: #b48890;
+    --warm-dim: rgba(180,136,144,0.10);
+    --mauve: #9a88a4;
+    --mauve-dim: rgba(154,136,164,0.15);
+    --caution: #c09088;
   }
   body {
     background: var(--bg);
@@ -33,8 +33,8 @@
     position: fixed;
     top: -30%; left: -10%;
     width: 120%; height: 70%;
-    background: radial-gradient(ellipse at 35% 40%, rgba(192,160,144,0.03) 0%, transparent 60%),
-                radial-gradient(ellipse at 70% 55%, rgba(184,136,136,0.025) 0%, transparent 50%);
+    background: radial-gradient(ellipse at 35% 40%, rgba(180,140,160,0.03) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 55%, rgba(154,136,164,0.025) 0%, transparent 50%);
     pointer-events: none;
   }
   .dashboard {
@@ -57,14 +57,14 @@
     font-family: 'DM Serif Display', Georgia, serif;
     font-size: 20px;
     font-weight: 400;
-    color: var(--text);
+    color: var(--accent);
     letter-spacing: 0.3px;
     text-transform: lowercase;
   }
   .header-week {
     font-size: 12px;
     font-weight: 500;
-    color: var(--text-muted);
+    color: var(--text-secondary);
     letter-spacing: 0.5px;
     text-transform: lowercase;
   }
@@ -100,7 +100,7 @@
     font-weight: 600;
     color: var(--text-secondary);
   }
-  .prog-count .done { color: var(--warm); }
+  .prog-count .done { color: var(--accent); }
   .prog-overdue {
     display: inline-flex;
     align-items: center;
@@ -108,8 +108,8 @@
     font-size: 10px;
     font-weight: 600;
     color: var(--caution);
-    background: rgba(192,136,112,0.1);
-    border: 1px solid rgba(192,136,112,0.12);
+    background: rgba(192,144,136,0.1);
+    border: 1px solid rgba(192,144,136,0.12);
     border-radius: 10px;
     padding: 2px 8px;
   }
@@ -122,7 +122,7 @@
   .prog-track {
     width: 100%;
     height: 7px;
-    background: rgba(190,170,158,0.12);
+    background: rgba(170,165,180,0.10);
     border-radius: 10px;
     overflow: hidden;
   }
@@ -130,7 +130,7 @@
     height: 100%;
     border-radius: 10px;
     background: linear-gradient(90deg, var(--warm), var(--mauve));
-    box-shadow: 0 0 10px rgba(184,136,136,0.15);
+    box-shadow: 0 0 10px rgba(180,136,144,0.12);
     transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
     width: 0%;
     position: relative;
@@ -212,7 +212,7 @@
     opacity: 0.5;
   }
   .cal-dot.light { width: 3px; background: var(--accent); }
-  .cal-dot.medium { width: 6px; opacity: 0.6; background: var(--mauve); }
+  .cal-dot.medium { width: 6px; opacity: 0.6; background: var(--warm); }
   .cal-dot.heavy { width: 10px; opacity: 0.7; background: linear-gradient(90deg, var(--warm), var(--mauve)); }
   .cal-cell.today .cal-dot { background: rgba(255,255,255,0.4); opacity: 1; }
 
