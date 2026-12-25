@@ -8,17 +8,17 @@
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
-    --bg: #1c1916;
-    --surface: rgba(210,190,170,0.045);
-    --border: rgba(210,190,170,0.08);
-    --text: #ede5dc;
-    --text-secondary: #a0937f;
-    --text-muted: #5e5347;
-    --accent: #c9a87c;
-    --accent-dim: rgba(201,168,124,0.12);
-    --warm: #d4856a;
-    --warm-dim: rgba(212,133,106,0.12);
-    --caution: #c9865c;
+    --bg: #191716;
+    --surface: rgba(190,170,158,0.05);
+    --border: rgba(190,170,158,0.08);
+    --text: #e4dbd2;
+    --text-secondary: #9a8e82;
+    --text-muted: #584f49;
+    --accent: #c0a090;
+    --accent-dim: rgba(192,160,144,0.10);
+    --warm: #b88888;
+    --warm-dim: rgba(184,136,136,0.10);
+    --caution: #c08870;
   }
   body {
     background: var(--bg);
@@ -31,8 +31,8 @@
     position: fixed;
     top: -30%; left: -10%;
     width: 120%; height: 70%;
-    background: radial-gradient(ellipse at 40% 40%, rgba(201,168,124,0.04) 0%, transparent 60%),
-                radial-gradient(ellipse at 70% 60%, rgba(212,133,106,0.03) 0%, transparent 50%);
+    background: radial-gradient(ellipse at 35% 40%, rgba(192,160,144,0.03) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 55%, rgba(184,136,136,0.025) 0%, transparent 50%);
     pointer-events: none;
   }
   .dashboard {
@@ -48,53 +48,43 @@
   .header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     margin-bottom: 16px;
   }
   .header-left {
     display: flex;
-    align-items: baseline;
-    gap: 14px;
-  }
-  .header-num {
-    font-size: 42px;
-    font-weight: 800;
-    letter-spacing: -2px;
-    line-height: 1;
-    color: var(--accent);
-  }
-  .header-text {
-    display: flex;
     flex-direction: column;
-    gap: 1px;
+    gap: 3px;
   }
-  .header-month {
-    font-size: 16px;
+  .header-date {
+    font-size: 22px;
     font-weight: 600;
-    letter-spacing: 0.5px;
+    letter-spacing: -0.3px;
     color: var(--text);
+    line-height: 1.2;
   }
   .header-day {
     font-size: 11px;
     font-weight: 500;
     color: var(--text-secondary);
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 2.5px;
   }
   .week-pill {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
     background: var(--accent-dim);
-    border: 1px solid rgba(201,168,124,0.15);
+    border: 1px solid rgba(192,160,144,0.12);
     border-radius: 20px;
-    padding: 5px 12px;
+    padding: 5px 11px;
     font-size: 11px;
     font-weight: 600;
     color: var(--accent);
     letter-spacing: 0.5px;
+    margin-top: 2px;
   }
-  .week-pill .num { font-size: 14px; font-weight: 800; }
+  .week-pill .num { font-size: 13px; font-weight: 700; }
 
   /* ─── Progress ─── */
   .progress-card {
@@ -135,8 +125,8 @@
     font-size: 10px;
     font-weight: 600;
     color: var(--caution);
-    background: rgba(201,134,92,0.1);
-    border: 1px solid rgba(201,134,92,0.15);
+    background: rgba(192,136,112,0.1);
+    border: 1px solid rgba(192,136,112,0.12);
     border-radius: 10px;
     padding: 2px 8px;
   }
@@ -149,7 +139,7 @@
   .prog-track {
     width: 100%;
     height: 7px;
-    background: rgba(210,190,170,0.06);
+    background: rgba(190,170,158,0.06);
     border-radius: 10px;
     overflow: hidden;
   }
@@ -157,7 +147,7 @@
     height: 100%;
     border-radius: 10px;
     background: linear-gradient(90deg, var(--accent), var(--warm));
-    box-shadow: 0 0 10px rgba(201,168,124,0.15);
+    box-shadow: 0 0 10px rgba(192,160,144,0.12);
     transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
     width: 0%;
     position: relative;
@@ -167,7 +157,7 @@
     position: absolute;
     top: 0; right: 0;
     width: 16px; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2));
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15));
     border-radius: 10px;
   }
 
@@ -223,10 +213,10 @@
   }
   .cal-cell.past { opacity: 0.35; }
   .cal-cell.today {
-    color: var(--bg);
+    color: #fff;
     font-weight: 700;
     background: var(--accent);
-    box-shadow: 0 2px 14px rgba(201,168,124,0.3), 0 0 0 1px rgba(201,168,124,0.2);
+    box-shadow: 0 2px 12px rgba(192,160,144,0.25), 0 0 0 1px rgba(192,160,144,0.15);
     animation: glow 3s ease-in-out infinite;
   }
   .cal-dot {
@@ -241,7 +231,7 @@
   .cal-dot.light { width: 3px; background: var(--accent); }
   .cal-dot.medium { width: 6px; opacity: 0.6; background: var(--warm); }
   .cal-dot.heavy { width: 10px; opacity: 0.7; background: linear-gradient(90deg, var(--accent), var(--warm)); }
-  .cal-cell.today .cal-dot { background: rgba(28,25,22,0.4); opacity: 1; }
+  .cal-cell.today .cal-dot { background: rgba(255,255,255,0.4); opacity: 1; }
 
   .footer {
     text-align: center;
@@ -258,8 +248,8 @@
     to { opacity: 1; transform: translateY(0); }
   }
   @keyframes glow {
-    0%, 100% { box-shadow: 0 2px 14px rgba(201,168,124,0.3), 0 0 0 1px rgba(201,168,124,0.2); }
-    50% { box-shadow: 0 2px 18px rgba(201,168,124,0.4), 0 0 0 1px rgba(201,168,124,0.3); }
+    0%, 100% { box-shadow: 0 2px 12px rgba(192,160,144,0.25), 0 0 0 1px rgba(192,160,144,0.15); }
+    50% { box-shadow: 0 2px 16px rgba(192,160,144,0.35), 0 0 0 1px rgba(192,160,144,0.2); }
   }
   .header { animation: slideUp 0.5s ease both; }
   .progress-card { animation: slideUp 0.5s ease 0.08s both; }
@@ -281,7 +271,6 @@
 
   function getBasicData() {
     var now = new Date();
-    var dow = (now.getDay() + 6) % 7;
     var jan4 = new Date(now.getFullYear(), 0, 4);
     var weekNum = Math.ceil(((now - jan4) / 86400000 + jan4.getDay() + 1) / 7);
     return {
@@ -338,11 +327,8 @@
     document.getElementById('app').innerHTML =
       '<div class="header">' +
         '<div class="header-left">' +
-          '<div class="header-num">' + todayDate + '</div>' +
-          '<div class="header-text">' +
-            '<div class="header-month">' + MONTHS[todayMonth] + '</div>' +
-            '<div class="header-day">' + dayName + '</div>' +
-          '</div>' +
+          '<div class="header-date">' + MONTHS[todayMonth] + ' ' + todayDate + '</div>' +
+          '<div class="header-day">' + dayName + '</div>' +
         '</div>' +
         '<div class="week-pill"><span>W</span><span class="num">' + data.week.number + '</span></div>' +
       '</div>' +
