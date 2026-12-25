@@ -4,7 +4,7 @@
 set -euo pipefail
 
 NOTION_KEY=$(cat ~/.config/notion/api_key)
-DATABASE_ID="b32f493a-6d3d-4e28-afc4-aae1b27da82a"
+DATABASE_ID="4419c057-17af-801b-a87a-f36244df855e"
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 OUTPUT="$REPO_DIR/task-data.json"
 
