@@ -1,0 +1,180 @@
+{
+  "updated": "2026-12-25T06:19:29Z",
+  "summary": {
+    "total": 100,
+    "done": 64,
+    "not_started": 30,
+    "in_progress": 0,
+    "backlog": 3,
+    "overdue": 2,
+    "pct": 64
+  },
+  "today": {
+    "date": "2026-12-25",
+    "weekday": "Friday",
+    "total": 10,
+    "done": 3,
+    "tasks": [
+      {
+        "name": "Draft weekly Commercialization Agent status report",
+        "status": "Done",
+        "focus": "\u270d\ufe0f write"
+      },
+      {
+        "name": "Review calendar and task list",
+        "status": "Done",
+        "focus": "\ud83e\udde0 think"
+      },
+      {
+        "name": "Update weekly project overview",
+        "status": "Done",
+        "focus": "\u270d\ufe0f write"
+      },
+      {
+        "name": "Draft one-page April L7 no-sync recommendation",
+        "status": "Not Started",
+        "focus": "\u270d\ufe0f write"
+      },
+      {
+        "name": "Get multi-partition usage data incl. private marketing",
+        "status": "Not Started",
+        "focus": "\ud83e\udde0 think"
+      },
+      {
+        "name": "Prepare January transition docs for Marc 1:1",
+        "status": "Not Started",
+        "focus": "\u270d\ufe0f write"
+      },
+      {
+        "name": "Process and organize December recordings",
+        "status": "Not Started",
+        "focus": "\u26a1 quick"
+      },
+      {
+        "name": "Read Omkar's CAgent document; note takeaways",
+        "status": "Not Started",
+        "focus": "\ud83d\udd0d review"
+      },
+      {
+        "name": "Review Kingpin March 30 goal; add gaps",
+        "status": "Not Started",
+        "focus": "\ud83e\udde0 think"
+      },
+      {
+        "name": "Submit Berlin trip refund request",
+        "status": "Not Started",
+        "focus": "\ud83d\udd0d review"
+      }
+    ]
+  },
+  "week": {
+    "number": 52,
+    "progress_pct": 71,
+    "days": {
+      "2026-12-21": {
+        "total": 1,
+        "done": 1
+      },
+      "2026-12-22": {
+        "total": 1,
+        "done": 0
+      },
+      "2026-12-23": {
+        "total": 1,
+        "done": 0
+      },
+      "2026-12-24": {
+        "total": 3,
+        "done": 0
+      },
+      "2026-12-25": {
+        "total": 10,
+        "done": 3
+      },
+      "2026-12-26": {
+        "total": 9,
+        "done": 0
+      },
+      "2026-12-27": {
+        "total": 0,
+        "done": 0
+      }
+    }
+  },
+  "upcoming": [
+    {
+      "name": "Archive reMarkable notebooks and organize folders",
+      "date": "2026-12-26",
+      "focus": "\u26a1 quick",
+      "status": "Not Started"
+    },
+    {
+      "name": "2027 Vision Board",
+      "date": "2026-12-26",
+      "focus": "\ud83e\udde0 think",
+      "status": "Not Started"
+    },
+    {
+      "name": "2027 Goals",
+      "date": "2026-12-26",
+      "focus": "\ud83e\udde0 think",
+      "status": "Not Started"
+    },
+    {
+      "name": "Update finances",
+      "date": "2026-12-26",
+      "focus": "\u26a1 quick",
+      "status": "Not Started"
+    },
+    {
+      "name": "Archive stale work OneDrive docs and free space",
+      "date": "2026-12-26",
+      "focus": "\u26a1 quick",
+      "status": "Not Started"
+    },
+    {
+      "name": "Archive stale Obsidian notes and organize vault",
+      "date": "2026-12-26",
+      "focus": "\u26a1 quick",
+      "status": "Not Started"
+    },
+    {
+      "name": "Archive stale Notion pages and deduplicate databases",
+      "date": "2026-12-26",
+      "focus": "\u26a1 quick",
+      "status": "Not Started"
+    },
+    {
+      "name": "Archive old Google Drive content and remove duplicates",
+      "date": "2026-12-26",
+      "focus": "\u26a1 quick",
+      "status": "Not Started"
+    }
+  ],
+  "calendar_dots": {
+    "2026-12-25": 10,
+    "2026-12-28": 5,
+    "2026-12-18": 5,
+    "2026-12-22": 1,
+    "2026-12-24": 3,
+    "2026-12-30": 3,
+    "2026-12-21": 1,
+    "2026-12-16": 2,
+    "2027-01-02": 1,
+    "2026-12-26": 9,
+    "2026-12-11": 35,
+    "2026-12-29": 2,
+    "2026-11-11": 3,
+    "2026-11-25": 2,
+    "2026-12-03": 6,
+    "2026-12-07": 1,
+    "2026-12-23": 1,
+    "2026-11-09": 2,
+    "2026-12-10": 1,
+    "2026-11-16": 1,
+    "2026-12-31": 1,
+    "2026-11-18": 1,
+    "2026-11-13": 1
+  },
+  "focus": {}
+}
