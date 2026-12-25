@@ -24,7 +24,7 @@ if [ "$HTTP_CODE" != "200" ]; then
 fi
 
 # Process into dashboard JSON
-python3 -I << 'PYEOF' "$TMPFILE" "$OUTPUT"
+python3 -I - "$TMPFILE" "$OUTPUT" << 'PYEOF'
 import json, sys
 from datetime import date, timedelta, datetime, timezone
 
