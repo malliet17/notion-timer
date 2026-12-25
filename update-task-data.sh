@@ -10,11 +10,18 @@ OUTPUT="$REPO_DIR/task-data.json"
 TMPFILE=$(mktemp)
 
 # Fetch task data from Notion
-curl -s -X POST "https://api.notion.com/v1/data_sources/$DATA_SOURCE/query" \
+HTTP_CODE=$(curl -s -o "$TMPFILE" -w "%{http_code}" -X POST "https://api.notion.com/v1/data_sources/$DATA_SOURCE/query" \
   -H "Authorization: Bearer $NOTION_KEY" \
   -H "Notion-Version: 2025-09-03" \
   -H "Content-Type: application/json" \
-  -d '{"page_size": 100}' > "$TMPFILE"
+  -d '{"page_size": 100}')
+
+if [ "$HTTP_CODE" != "200" ]; then
+  echo "ERROR: Notion API returned HTTP $HTTP_CODE" >&2
+  cat "$TMPFILE" >&2
+  rm -f "$TMPFILE"
+  exit 1
+fi
 
 # Process into dashboard JSON
 python3 -I << 'PYEOF' "$TMPFILE" "$OUTPUT"
@@ -61,9 +68,12 @@ in_progress = sum(1 for t in tasks if t['status'] == 'In Progress')
 backlog = sum(1 for t in tasks if t['status'] == 'Backlog')
 overdue = sum(1 for t in tasks if t['date'] and t['date'] < today_str and t['status'] not in ('Done', 'Archive'))
 
+# Today = items due today + overdue (past due items not yet done)
+today_due = [t for t in tasks if t['date'] == today_str]
+overdue_active = [t for t in tasks if t['date'] and t['date'] < today_str and t['status'] not in ('Done', 'Archive')]
 today_tasks = sorted(
-    [t for t in tasks if t['date'] == today_str],
-    key=lambda x: (x['status'] != 'Done', x['name'])
+    today_due + overdue_active,
+    key=lambda x: (x['status'] == 'Done', x['date'] == today_str, x['name'])
 )
 today_done = sum(1 for t in today_tasks if t['status'] == 'Done')
 
