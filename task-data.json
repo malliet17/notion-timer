@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-26T00:52:05Z",
+  "updated": "2026-12-26T01:02:05Z",
   "summary": {
-    "total": 675,
+    "total": 676,
     "done": 590,
-    "not_started": 35,
+    "not_started": 36,
     "in_progress": 2,
     "backlog": 32,
     "overdue": 0,
@@ -137,6 +137,7 @@
     }
   ],
   "calendar_dots": {
+    "2027-01-01": 1,
     "2026-12-24": 7,
     "2026-12-28": 8,
     "2026-12-18": 5,
