@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-26T04:52:05Z",
+  "updated": "2026-12-26T05:02:06Z",
   "summary": {
     "total": 677,
     "done": 590,
     "not_started": 37,
     "in_progress": 2,
     "backlog": 32,
-    "overdue": 0,
+    "overdue": 7,
     "pct": 87
   },
   "today": {
-    "date": "2026-12-25",
-    "weekday": "Friday",
-    "total": 7,
+    "date": "2026-12-26",
+    "weekday": "Saturday",
+    "total": 17,
     "done": 0,
     "tasks": [
       {
@@ -49,12 +49,62 @@
         "name": "Read Omkar's CAgent document; note takeaways",
         "status": "Not Started",
         "focus": "\ud83d\udd0d review"
+      },
+      {
+        "name": "Archive old Apple Notes and organize folders",
+        "status": "Not Started",
+        "focus": "\u26a1 quick"
+      },
+      {
+        "name": "Archive old Google Drive content and remove duplicates",
+        "status": "Not Started",
+        "focus": "\u26a1 quick"
+      },
+      {
+        "name": "Archive reMarkable notebooks and organize folders",
+        "status": "Not Started",
+        "focus": "\u26a1 quick"
+      },
+      {
+        "name": "Archive stale Notion pages and deduplicate databases",
+        "status": "Not Started",
+        "focus": "\u26a1 quick"
+      },
+      {
+        "name": "Archive stale Obsidian notes and organize vault",
+        "status": "Not Started",
+        "focus": "\u26a1 quick"
+      },
+      {
+        "name": "Archive stale work OneDrive docs and free space",
+        "status": "Not Started",
+        "focus": "\u26a1 quick"
+      },
+      {
+        "name": "Create 2027 vision board",
+        "status": "Not Started",
+        "focus": "\ud83e\udde0 think"
+      },
+      {
+        "name": "Draft 2027 personal and professional goals",
+        "status": "Not Started",
+        "focus": "\ud83e\udde0 think"
+      },
+      {
+        "name": "Reconcile personal finance accounts",
+        "status": "Not Started",
+        "focus": "\u26a1 quick"
+      },
+      {
+        "name": "Submit Berlin trip refund request",
+        "status": "Not Started",
+        "focus": "\ud83d\udd0d review"
       }
     ]
   },
   "week": {
     "number": 52,
-    "progress_pct": 71,
+    "progress_pct": 86,
     "days": {
       "2026-12-21": {
         "total": 2,
@@ -88,51 +138,51 @@
   },
   "upcoming": [
     {
-      "name": "Archive reMarkable notebooks and organize folders",
-      "date": "2026-12-26",
-      "focus": "\u26a1 quick",
-      "status": "Not Started"
-    },
-    {
-      "name": "Create 2027 vision board",
-      "date": "2026-12-26",
+      "name": "Hold routine 1:1 with Ralf on squad alignment",
+      "date": "2026-12-28",
       "focus": "\ud83e\udde0 think",
       "status": "Not Started"
     },
     {
-      "name": "Draft 2027 personal and professional goals",
-      "date": "2026-12-26",
+      "name": "Fix agent setup",
+      "date": "2026-12-28",
       "focus": "\ud83e\udde0 think",
       "status": "Not Started"
     },
     {
-      "name": "Reconcile personal finance accounts",
-      "date": "2026-12-26",
+      "name": "Draft March team plan and two-pizza squad split",
+      "date": "2026-12-28",
+      "focus": "\u270d\ufe0f write",
+      "status": "Not Started"
+    },
+    {
+      "name": "Review Kingpin March 30 goal; add gaps",
+      "date": "2026-12-28",
+      "focus": "\ud83e\udde0 think",
+      "status": "Not Started"
+    },
+    {
+      "name": "Send compliance error-content guidance to UI owner",
+      "date": "2026-12-28",
+      "focus": "\u270d\ufe0f write",
+      "status": "Not Started"
+    },
+    {
+      "name": "Update the Commercialization Agent PRFAQ using feedback from the last readout",
+      "date": "2026-12-28",
+      "focus": "\u270d\ufe0f write",
+      "status": "Not Started"
+    },
+    {
+      "name": "Schedule recurring dog-grooming appointment",
+      "date": "2026-12-28",
       "focus": "\u26a1 quick",
       "status": "Not Started"
     },
     {
-      "name": "Submit Berlin trip refund request",
-      "date": "2026-12-26",
-      "focus": "\ud83d\udd0d review",
-      "status": "Not Started"
-    },
-    {
-      "name": "Archive stale work OneDrive docs and free space",
-      "date": "2026-12-26",
-      "focus": "\u26a1 quick",
-      "status": "Not Started"
-    },
-    {
-      "name": "Archive stale Obsidian notes and organize vault",
-      "date": "2026-12-26",
-      "focus": "\u26a1 quick",
-      "status": "Not Started"
-    },
-    {
-      "name": "Archive stale Notion pages and deduplicate databases",
-      "date": "2026-12-26",
-      "focus": "\u26a1 quick",
+      "name": "Define launch-ID-to-ALA data sequence",
+      "date": "2026-12-29",
+      "focus": "\ud83e\udde0 think",
       "status": "Not Started"
     }
   ],
