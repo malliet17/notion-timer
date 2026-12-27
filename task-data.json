@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T23:22:08Z",
+  "updated": "2026-12-27T23:32:08Z",
   "summary": {
     "total": 678,
     "done": 590,
@@ -138,68 +138,25 @@
   },
   "upcoming": [
     {
-      "name": "Hold routine 1:1 with Ralf on squad alignment",
-      "date": "2026-12-28",
-      "focus": "\ud83e\udde0 think",
-      "status": "Not Started"
-    },
-    {
-      "name": "Resolve Commercialization Agent setup issue to restore working configuration",
-      "date": "2026-12-28",
-      "focus": "\ud83e\udde0 think",
-      "status": "Not Started"
-    },
-    {
-      "name": "Draft March team plan and two-pizza squad split",
-      "date": "2026-12-28",
-      "focus": "\u270d\ufe0f write",
-      "status": "Not Started"
-    },
-    {
-      "name": "Review Kingpin March 30 goal; add gaps",
-      "date": "2026-12-28",
-      "focus": "\ud83e\udde0 think",
-      "status": "Not Started"
-    },
-    {
-      "name": "Send compliance error-content guidance to UI owner",
-      "date": "2026-12-28",
-      "focus": "\u270d\ufe0f write",
-      "status": "Not Started"
-    },
-    {
-      "name": "Update the Commercialization Agent PRFAQ using feedback from the last readout",
-      "date": "2026-12-28",
-      "focus": "\u270d\ufe0f write",
-      "status": "Not Started"
-    },
-    {
-      "name": "Schedule recurring dog-grooming appointment",
-      "date": "2026-12-28",
+      "name": "Replace toothbrush",
+      "date": "2027-01-02",
       "focus": "\u26a1 quick",
-      "status": "Not Started"
-    },
-    {
-      "name": "Define launch-ID-to-ALA data sequence",
-      "date": "2026-12-29",
-      "focus": "\ud83e\udde0 think",
       "status": "Not Started"
     }
   ],
   "calendar_dots": {
-    "2027-01-01": 3,
+    "2027-02-01": 3,
     "2026-12-24": 7,
-    "2026-12-28": 8,
+    "2026-12-28": 1,
     "2026-12-18": 5,
     "2026-12-25": 7,
     "2026-12-22": 1,
-    "2026-12-30": 5,
+    "2027-01-04": 18,
     "2026-12-21": 2,
     "2026-12-16": 2,
     "2027-01-02": 1,
     "2026-12-26": 10,
     "2026-12-11": 105,
-    "2026-12-29": 5,
     "2026-11-11": 13,
     "2026-11-25": 16,
     "2026-12-03": 21,
@@ -208,7 +165,6 @@
     "2026-12-23": 2,
     "2026-11-09": 11,
     "2026-11-16": 1,
-    "2026-12-31": 1,
     "2026-11-18": 1,
     "2026-11-13": 8,
     "2026-11-04": 4,
