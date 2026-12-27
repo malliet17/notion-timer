@@ -1,55 +1,20 @@
 {
-  "updated": "2026-12-27T04:52:07Z",
+  "updated": "2026-12-27T05:02:07Z",
   "summary": {
     "total": 678,
     "done": 590,
     "not_started": 38,
     "in_progress": 2,
     "backlog": 32,
-    "overdue": 7,
+    "overdue": 17,
     "pct": 87
   },
   "today": {
-    "date": "2026-12-26",
-    "weekday": "Saturday",
+    "date": "2026-12-27",
+    "weekday": "Sunday",
     "total": 17,
     "done": 0,
     "tasks": [
-      {
-        "name": "Draft CAgent experience and user journey document",
-        "status": "In progress",
-        "focus": "\u270d\ufe0f write"
-      },
-      {
-        "name": "Draft Commercialization Agent technical design doc of current state",
-        "status": "Not Started",
-        "focus": "\u270d\ufe0f write"
-      },
-      {
-        "name": "Draft decision doc of L7 sync recommendation",
-        "status": "In progress",
-        "focus": "\u270d\ufe0f write"
-      },
-      {
-        "name": "Draft technical architecture doc for the agent",
-        "status": "Not Started",
-        "focus": "\u270d\ufe0f write"
-      },
-      {
-        "name": "Get multi-partition usage data incl. private marketing",
-        "status": "Not Started",
-        "focus": "\ud83e\udde0 think"
-      },
-      {
-        "name": "Process and organize December recordings",
-        "status": "Not Started",
-        "focus": "\u26a1 quick"
-      },
-      {
-        "name": "Read Omkar's CAgent document; note takeaways",
-        "status": "Not Started",
-        "focus": "\ud83d\udd0d review"
-      },
       {
         "name": "Archive old Apple Notes and organize folders",
         "status": "Not Started",
@@ -91,6 +56,41 @@
         "focus": "\ud83e\udde0 think"
       },
       {
+        "name": "Draft CAgent experience and user journey document",
+        "status": "In progress",
+        "focus": "\u270d\ufe0f write"
+      },
+      {
+        "name": "Draft Commercialization Agent technical design doc of current state",
+        "status": "Not Started",
+        "focus": "\u270d\ufe0f write"
+      },
+      {
+        "name": "Draft decision doc of L7 sync recommendation",
+        "status": "In progress",
+        "focus": "\u270d\ufe0f write"
+      },
+      {
+        "name": "Draft technical architecture doc for the agent",
+        "status": "Not Started",
+        "focus": "\u270d\ufe0f write"
+      },
+      {
+        "name": "Get multi-partition usage data incl. private marketing",
+        "status": "Not Started",
+        "focus": "\ud83e\udde0 think"
+      },
+      {
+        "name": "Process and organize December recordings",
+        "status": "Not Started",
+        "focus": "\u26a1 quick"
+      },
+      {
+        "name": "Read Omkar's CAgent document; note takeaways",
+        "status": "Not Started",
+        "focus": "\ud83d\udd0d review"
+      },
+      {
         "name": "Reconcile personal finance accounts",
         "status": "Not Started",
         "focus": "\u26a1 quick"
@@ -104,7 +104,7 @@
   },
   "week": {
     "number": 52,
-    "progress_pct": 86,
+    "progress_pct": 100,
     "days": {
       "2026-12-21": {
         "total": 2,
