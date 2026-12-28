@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-28T05:12:09Z",
+  "updated": "2026-12-28T05:22:08Z",
   "summary": {
     "total": 680,
     "done": 591,
     "not_started": 35,
     "in_progress": 2,
     "backlog": 17,
-    "overdue": 5,
+    "overdue": 3,
     "pct": 87
   },
   "today": {
@@ -21,19 +21,9 @@
         "focus": "\u26a1 quick"
       },
       {
-        "name": "Draft decision doc of L7 sync recommendation",
-        "status": "In progress",
-        "focus": "\u270d\ufe0f write"
-      },
-      {
         "name": "Draft personal mission statement",
         "status": "Not Started",
         "focus": "\u270d\ufe0f write"
-      },
-      {
-        "name": "Read Omkar's CAgent document; note takeaways",
-        "status": "Not Started",
-        "focus": "\ud83d\udd0d review"
       },
       {
         "name": "Submit Berlin trip refund request",
@@ -49,6 +39,16 @@
         "name": "Draft CAgent experience and user journey document",
         "status": "In progress",
         "focus": "\u270d\ufe0f write"
+      },
+      {
+        "name": "Draft decision doc of L7 sync recommendation",
+        "status": "In progress",
+        "focus": "\u270d\ufe0f write"
+      },
+      {
+        "name": "Read Omkar's CAgent document; note takeaways",
+        "status": "Not Started",
+        "focus": "\ud83d\udd0d review"
       },
       {
         "name": "Schedule recurring dog-grooming appointment",
@@ -67,7 +67,7 @@
     "progress_pct": 14,
     "days": {
       "2026-12-28": {
-        "total": 4,
+        "total": 6,
         "done": 0
       },
       "2026-12-29": {
@@ -152,13 +152,13 @@
     "2026-12-26": 20,
     "2026-12-24": 7,
     "2026-12-18": 5,
-    "2026-12-27": 6,
+    "2026-12-28": 6,
     "2026-12-22": 1,
     "2026-12-21": 2,
     "2026-12-16": 2,
-    "2026-12-28": 4,
     "2026-12-29": 4,
     "2027-01-02": 1,
+    "2026-12-27": 4,
     "2026-12-30": 3,
     "2026-12-11": 105,
     "2027-01-06": 2,
