@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-27T23:52:08Z",
+  "updated": "2026-12-28T00:02:09Z",
   "summary": {
     "total": 678,
     "done": 590,
-    "not_started": 34,
+    "not_started": 37,
     "in_progress": 2,
-    "backlog": 33,
+    "backlog": 22,
     "overdue": 9,
     "pct": 87
   },
   "today": {
     "date": "2026-12-27",
     "weekday": "Sunday",
-    "total": 14,
+    "total": 17,
     "done": 0,
     "tasks": [
       {
@@ -61,6 +61,11 @@
         "focus": "\ud83d\udd0d review"
       },
       {
+        "name": "Assess seller account state",
+        "status": "Archive",
+        "focus": "\ud83e\udde0 think"
+      },
+      {
         "name": "Decide PR/FAQ status and update personal board",
         "status": "Archive",
         "focus": "\u270d\ufe0f write"
@@ -76,7 +81,17 @@
         "focus": "\ud83e\udde0 think"
       },
       {
+        "name": "Research dance classes",
+        "status": "Archive",
+        "focus": "\ud83e\udde0 think"
+      },
+      {
         "name": "Resolve Commercialization Agent setup issue to restore working configuration",
+        "status": "Archive",
+        "focus": "\ud83e\udde0 think"
+      },
+      {
+        "name": "Review compensation update",
         "status": "Archive",
         "focus": "\ud83e\udde0 think"
       },
@@ -116,7 +131,7 @@
         "done": 0
       },
       "2026-12-27": {
-        "total": 5,
+        "total": 8,
         "done": 0
       }
     }
@@ -173,7 +188,7 @@
   ],
   "calendar_dots": {
     "2026-12-31": 7,
-    "2026-12-27": 5,
+    "2026-12-27": 8,
     "2026-12-24": 7,
     "2026-12-18": 5,
     "2026-12-22": 1,
@@ -183,7 +198,7 @@
     "2026-12-16": 2,
     "2026-12-28": 3,
     "2026-12-26": 7,
-    "2027-01-01": 3,
+    "2027-01-01": 4,
     "2027-01-02": 1,
     "2026-12-11": 105,
     "2026-12-29": 3,
