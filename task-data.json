@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-28T00:02:09Z",
+  "updated": "2026-12-28T00:12:08Z",
   "summary": {
     "total": 678,
     "done": 590,
-    "not_started": 37,
+    "not_started": 41,
     "in_progress": 2,
-    "backlog": 22,
+    "backlog": 13,
     "overdue": 9,
     "pct": 87
   },
   "today": {
     "date": "2026-12-27",
     "weekday": "Sunday",
-    "total": 17,
+    "total": 27,
     "done": 0,
     "tasks": [
       {
@@ -61,12 +61,37 @@
         "focus": "\ud83d\udd0d review"
       },
       {
+        "name": "Add self-service value proposition to Region PRFAQ",
+        "status": "Archive",
+        "focus": "\u270d\ufe0f write"
+      },
+      {
         "name": "Assess seller account state",
         "status": "Archive",
         "focus": "\ud83e\udde0 think"
       },
       {
+        "name": "Clarify CR owner and reviewer assignment",
+        "status": "Archive",
+        "focus": "\ud83d\udd0d review"
+      },
+      {
         "name": "Decide PR/FAQ status and update personal board",
+        "status": "Archive",
+        "focus": "\u270d\ufe0f write"
+      },
+      {
+        "name": "Define Phase 1 empty states for real sources",
+        "status": "Archive",
+        "focus": "\ud83e\udde0 think"
+      },
+      {
+        "name": "Design read-only checkpoint metadata adapter",
+        "status": "Archive",
+        "focus": "\ud83e\udde0 think"
+      },
+      {
+        "name": "Draft data-modeling approach one-pager",
         "status": "Archive",
         "focus": "\u270d\ufe0f write"
       },
@@ -81,8 +106,18 @@
         "focus": "\ud83e\udde0 think"
       },
       {
-        "name": "Research dance classes",
+        "name": "Obtain transition document",
         "status": "Archive",
+        "focus": "\u270d\ufe0f write"
+      },
+      {
+        "name": "Reconfirm RDS/SageMaker delivery commitment",
+        "status": "Archive",
+        "focus": "\ud83e\udde0 think"
+      },
+      {
+        "name": "Research dance classes",
+        "status": "Backlog",
         "focus": "\ud83e\udde0 think"
       },
       {
@@ -91,7 +126,22 @@
         "focus": "\ud83e\udde0 think"
       },
       {
-        "name": "Review compensation update",
+        "name": "Scope Mission Control Self Learning page",
+        "status": "Archive",
+        "focus": "\ud83e\udde0 think"
+      },
+      {
+        "name": "Send the \"operations\" doc to Marc",
+        "status": "Archive",
+        "focus": "\u26a1 quick"
+      },
+      {
+        "name": "Send the pricing templates chat to Omkar once found",
+        "status": "Archive",
+        "focus": "\ud83e\udde0 think"
+      },
+      {
+        "name": "Set up database backups when Personal CRM is live",
         "status": "Archive",
         "focus": "\ud83e\udde0 think"
       },
@@ -131,7 +181,7 @@
         "done": 0
       },
       "2026-12-27": {
-        "total": 8,
+        "total": 18,
         "done": 0
       }
     }
@@ -188,17 +238,17 @@
   ],
   "calendar_dots": {
     "2026-12-31": 7,
-    "2026-12-27": 8,
+    "2026-12-27": 18,
     "2026-12-24": 7,
     "2026-12-18": 5,
     "2026-12-22": 1,
     "2026-12-25": 2,
-    "2027-01-04": 7,
+    "2027-01-04": 10,
     "2026-12-21": 2,
     "2026-12-16": 2,
     "2026-12-28": 3,
     "2026-12-26": 7,
-    "2027-01-01": 4,
+    "2027-01-01": 6,
     "2027-01-02": 1,
     "2026-12-11": 105,
     "2026-12-29": 3,
