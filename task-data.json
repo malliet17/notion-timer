@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-28T00:12:08Z",
+  "updated": "2026-12-28T00:22:08Z",
   "summary": {
     "total": 678,
     "done": 590,
     "not_started": 41,
     "in_progress": 2,
     "backlog": 13,
-    "overdue": 9,
+    "overdue": 0,
     "pct": 87
   },
   "today": {
     "date": "2026-12-27",
     "weekday": "Sunday",
-    "total": 27,
+    "total": 23,
     "done": 0,
     "tasks": [
       {
-        "name": "Archive old Apple Notes and organize folders",
-        "status": "Not Started",
-        "focus": "\u26a1 quick"
+        "name": "Add self-service value proposition to Region PRFAQ",
+        "status": "Archive",
+        "focus": "\u270d\ufe0f write"
       },
       {
         "name": "Archive old Google Drive content and remove duplicates",
@@ -26,44 +26,9 @@
         "focus": "\u26a1 quick"
       },
       {
-        "name": "Archive reMarkable notebooks and organize folders",
-        "status": "Not Started",
-        "focus": "\u26a1 quick"
-      },
-      {
         "name": "Archive stale Notion pages and deduplicate databases",
         "status": "Not Started",
         "focus": "\u26a1 quick"
-      },
-      {
-        "name": "Archive stale Obsidian notes and organize vault",
-        "status": "Not Started",
-        "focus": "\u26a1 quick"
-      },
-      {
-        "name": "Archive stale work OneDrive docs and free space",
-        "status": "Not Started",
-        "focus": "\u26a1 quick"
-      },
-      {
-        "name": "Get multi-partition usage data incl. private marketing",
-        "status": "Not Started",
-        "focus": "\ud83e\udde0 think"
-      },
-      {
-        "name": "Read Omkar's CAgent document; note takeaways",
-        "status": "Not Started",
-        "focus": "\ud83d\udd0d review"
-      },
-      {
-        "name": "Submit Berlin trip refund request",
-        "status": "Not Started",
-        "focus": "\ud83d\udd0d review"
-      },
-      {
-        "name": "Add self-service value proposition to Region PRFAQ",
-        "status": "Archive",
-        "focus": "\u270d\ufe0f write"
       },
       {
         "name": "Assess seller account state",
@@ -106,9 +71,19 @@
         "focus": "\ud83e\udde0 think"
       },
       {
+        "name": "Get multi-partition usage data incl. private marketing",
+        "status": "Not Started",
+        "focus": "\ud83d\udd0d review"
+      },
+      {
         "name": "Obtain transition document",
         "status": "Archive",
         "focus": "\u270d\ufe0f write"
+      },
+      {
+        "name": "Read Omkar's CAgent document; note takeaways",
+        "status": "Not Started",
+        "focus": "\ud83d\udd0d review"
       },
       {
         "name": "Reconfirm RDS/SageMaker delivery commitment",
@@ -116,12 +91,12 @@
         "focus": "\ud83e\udde0 think"
       },
       {
-        "name": "Research dance classes",
-        "status": "Backlog",
+        "name": "Resolve Commercialization Agent setup issue to restore working configuration",
+        "status": "Archive",
         "focus": "\ud83e\udde0 think"
       },
       {
-        "name": "Resolve Commercialization Agent setup issue to restore working configuration",
+        "name": "Review compensation update",
         "status": "Archive",
         "focus": "\ud83e\udde0 think"
       },
@@ -144,6 +119,11 @@
         "name": "Set up database backups when Personal CRM is live",
         "status": "Archive",
         "focus": "\ud83e\udde0 think"
+      },
+      {
+        "name": "Submit Berlin trip refund request",
+        "status": "Not Started",
+        "focus": "\ud83d\udd0d review"
       },
       {
         "name": "Write weekly Commercialization status report for distribution",
@@ -173,15 +153,15 @@
         "done": 3
       },
       "2026-12-25": {
-        "total": 2,
+        "total": 0,
         "done": 0
       },
       "2026-12-26": {
-        "total": 7,
+        "total": 0,
         "done": 0
       },
       "2026-12-27": {
-        "total": 18,
+        "total": 23,
         "done": 0
       }
     }
@@ -194,6 +174,12 @@
       "status": "Not Started"
     },
     {
+      "name": "Archive stale Obsidian notes and organize vault",
+      "date": "2026-12-28",
+      "focus": "\u26a1 quick",
+      "status": "Not Started"
+    },
+    {
       "name": "Draft CAgent experience and user journey document",
       "date": "2026-12-28",
       "focus": "\u270d\ufe0f write",
@@ -202,6 +188,12 @@
     {
       "name": "Schedule recurring dog-grooming appointment",
       "date": "2026-12-28",
+      "focus": "\u26a1 quick",
+      "status": "Not Started"
+    },
+    {
+      "name": "Archive reMarkable notebooks and organize folders",
+      "date": "2026-12-29",
       "focus": "\u26a1 quick",
       "status": "Not Started"
     },
@@ -218,40 +210,27 @@
       "status": "Not Started"
     },
     {
-      "name": "Draft  Commercialization Agent GA rollout plan",
+      "name": "Decide Pricing Advisor integration path and experience",
       "date": "2026-12-29",
-      "focus": "\u270d\ufe0f write",
-      "status": "Not Started"
-    },
-    {
-      "name": "Draft technical architecture doc for the agent",
-      "date": "2026-12-30",
-      "focus": "\u270d\ufe0f write",
-      "status": "Not Started"
-    },
-    {
-      "name": "Draft Commercialization Agent technical design doc of current state",
-      "date": "2026-12-30",
-      "focus": "\u270d\ufe0f write",
+      "focus": "\ud83e\udde0 think",
       "status": "Not Started"
     }
   ],
   "calendar_dots": {
     "2026-12-31": 7,
-    "2026-12-27": 18,
+    "2026-12-27": 23,
     "2026-12-24": 7,
     "2026-12-18": 5,
     "2026-12-22": 1,
-    "2026-12-25": 2,
-    "2027-01-04": 10,
     "2026-12-21": 2,
     "2026-12-16": 2,
-    "2026-12-28": 3,
-    "2026-12-26": 7,
-    "2027-01-01": 6,
+    "2026-12-28": 4,
+    "2026-12-29": 5,
+    "2027-01-01": 4,
     "2027-01-02": 1,
+    "2026-12-30": 3,
     "2026-12-11": 105,
-    "2026-12-29": 3,
+    "2027-01-05": 1,
     "2026-11-11": 13,
     "2026-11-25": 16,
     "2026-12-03": 21,
@@ -267,7 +246,6 @@
     "2026-12-12": 4,
     "2026-12-04": 3,
     "2026-12-14": 1,
-    "2026-12-30": 2,
     "2026-11-19": 1,
     "2026-05-21": 8,
     "2026-12-17": 1,
@@ -360,6 +338,7 @@
     "2026-05-29": 1,
     "2026-05-14": 1,
     "2024-04-13": 1,
+    "2027-01-03": 1,
     "2026-12-15": 1,
     "2026-11-03": 1,
     "2026-10-31": 1,
