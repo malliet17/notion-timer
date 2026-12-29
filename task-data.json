@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T17:02:12Z",
+  "updated": "2026-12-29T17:12:11Z",
   "summary": {
     "total": 693,
     "done": 592,
@@ -12,9 +12,14 @@
   "today": {
     "date": "2026-12-29",
     "weekday": "Tuesday",
-    "total": 6,
+    "total": 7,
     "done": 0,
     "tasks": [
+      {
+        "name": "Call dentist",
+        "status": "Not Started",
+        "focus": "\u26a1 quick"
+      },
       {
         "name": "Draft  Commercialization Agent GA rollout plan",
         "status": "Not Started",
@@ -56,7 +61,7 @@
         "done": 1
       },
       "2026-12-29": {
-        "total": 6,
+        "total": 7,
         "done": 0
       },
       "2026-12-30": {
@@ -133,13 +138,13 @@
   ],
   "calendar_dots": {
     "2027-01-15": 1,
+    "2026-12-29": 7,
     "2027-01-02": 4,
     "2027-01-01": 5,
     "2026-12-31": 7,
     "2026-12-26": 20,
     "2026-12-24": 7,
     "2026-12-18": 5,
-    "2026-12-29": 6,
     "2026-12-22": 1,
     "2026-12-21": 2,
     "2026-12-16": 2,
