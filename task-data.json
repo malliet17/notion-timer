@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T17:42:13Z",
+  "updated": "2026-12-29T17:52:11Z",
   "summary": {
     "total": 693,
     "done": 592,
@@ -12,11 +12,11 @@
   "today": {
     "date": "2026-12-29",
     "weekday": "Tuesday",
-    "total": 7,
+    "total": 8,
     "done": 0,
     "tasks": [
       {
-        "name": "Call dentist",
+        "name": "Call dentist to confirm retainers for Invisalign ",
         "status": "Not Started",
         "focus": "\u26a1 quick"
       },
@@ -46,6 +46,11 @@
         "focus": "\ud83d\udd0d review"
       },
       {
+        "name": "Submit Forte request",
+        "status": "Not Started",
+        "focus": "\u26a1 quick"
+      },
+      {
         "name": "Update 2027 calendar and routine 1:1s including with Ralf",
         "status": "Not Started",
         "focus": "\ud83e\udde0 think"
@@ -61,7 +66,7 @@
         "done": 1
       },
       "2026-12-29": {
-        "total": 7,
+        "total": 8,
         "done": 0
       },
       "2026-12-30": {
@@ -69,11 +74,11 @@
         "done": 0
       },
       "2026-12-31": {
-        "total": 7,
+        "total": 8,
         "done": 0
       },
       "2027-01-01": {
-        "total": 5,
+        "total": 6,
         "done": 0
       },
       "2027-01-02": {
@@ -130,18 +135,17 @@
       "status": "Not Started"
     },
     {
-      "name": "Update weekly project recap overview ",
+      "name": "Clear work inbox",
       "date": "2026-12-31",
-      "focus": "\u270d\ufe0f write",
+      "focus": "\u26a1 quick",
       "status": "Not Started"
     }
   ],
   "calendar_dots": {
-    "2027-01-15": 1,
-    "2026-12-29": 7,
+    "2026-12-29": 8,
+    "2027-01-01": 6,
+    "2026-12-31": 8,
     "2027-01-02": 4,
-    "2027-01-01": 5,
-    "2026-12-31": 7,
     "2026-12-26": 20,
     "2026-12-24": 7,
     "2026-12-18": 5,
