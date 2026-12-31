@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-31T21:02:07Z",
+  "updated": "2026-12-31T21:12:07Z",
   "summary": {
     "total": 694,
     "done": 592,
     "not_started": 48,
     "in_progress": 2,
     "backlog": 17,
-    "overdue": 14,
+    "overdue": 4,
     "pct": 85
   },
   "today": {
@@ -16,12 +16,47 @@
     "done": 0,
     "tasks": [
       {
+        "name": "Read Omkar's CAgent document; note takeaways",
+        "status": "Not Started",
+        "focus": "\ud83d\udd0d review"
+      },
+      {
+        "name": "Submit Berlin trip refund request",
+        "status": "Not Started",
+        "focus": "\ud83d\udd0d review"
+      },
+      {
+        "name": "Submit Forte request",
+        "status": "Not Started",
+        "focus": "\u26a1 quick"
+      },
+      {
+        "name": "Update 2027 calendar and routine 1:1s including with Ralf",
+        "status": "Not Started",
+        "focus": "\ud83e\udde0 think"
+      },
+      {
+        "name": "Archive old Apple Notes and organize folders",
+        "status": "Not Started",
+        "focus": "\u26a1 quick"
+      },
+      {
         "name": "Archive reMarkable notebooks and organize folders",
         "status": "Not Started",
         "focus": "\u26a1 quick"
       },
       {
         "name": "Archive stale work OneDrive docs and free space",
+        "status": "Not Started",
+        "focus": "\u26a1 quick"
+      },
+      {
+        "name": "Book nails appointment",
+        "status": "Not Started",
+        "focus": "\u26a1 quick"
+      },
+      {
+        "name": "Clear work inbox",
         "status": "Not Started",
         "focus": "\u26a1 quick"
       },
@@ -56,51 +91,6 @@
         "focus": "\ud83e\udde0 think"
       },
       {
-        "name": "Read Omkar's CAgent document; note takeaways",
-        "status": "Not Started",
-        "focus": "\ud83d\udd0d review"
-      },
-      {
-        "name": "Review Kingpin March 30 goal; add gaps",
-        "status": "Not Started",
-        "focus": "\ud83d\udd0d review"
-      },
-      {
-        "name": "Schedule recurring dog-grooming appointment",
-        "status": "Not Started",
-        "focus": "\u26a1 quick"
-      },
-      {
-        "name": "Submit Berlin trip refund request",
-        "status": "Not Started",
-        "focus": "\ud83d\udd0d review"
-      },
-      {
-        "name": "Submit Forte request",
-        "status": "Not Started",
-        "focus": "\u26a1 quick"
-      },
-      {
-        "name": "Update 2027 calendar and routine 1:1s including with Ralf",
-        "status": "Not Started",
-        "focus": "\ud83e\udde0 think"
-      },
-      {
-        "name": "Archive old Apple Notes and organize folders",
-        "status": "Not Started",
-        "focus": "\u26a1 quick"
-      },
-      {
-        "name": "Book nails appointment",
-        "status": "Not Started",
-        "focus": "\u26a1 quick"
-      },
-      {
-        "name": "Clear work inbox",
-        "status": "Not Started",
-        "focus": "\u26a1 quick"
-      },
-      {
         "name": "Monthly CP Metrics Analysis",
         "status": "Not Started",
         "focus": "\ud83d\udd0d review"
@@ -116,6 +106,11 @@
         "focus": "\u26a1 quick"
       },
       {
+        "name": "Review Kingpin March 30 goal; add gaps",
+        "status": "Not Started",
+        "focus": "\ud83d\udd0d review"
+      },
+      {
         "name": "Review MBR feedback and address actions",
         "status": "Not Started",
         "focus": "\ud83d\udd0d review"
@@ -124,6 +119,11 @@
         "name": "Review calendar and task list to finalize next-week priorities",
         "status": "Not Started",
         "focus": "\ud83d\udd0d review"
+      },
+      {
+        "name": "Schedule recurring dog-grooming appointment",
+        "status": "Not Started",
+        "focus": "\u26a1 quick"
       },
       {
         "name": "Update weekly project recap overview ",
@@ -141,15 +141,15 @@
         "done": 1
       },
       "2026-12-29": {
-        "total": 7,
+        "total": 4,
         "done": 0
       },
       "2026-12-30": {
-        "total": 7,
+        "total": 0,
         "done": 0
       },
       "2026-12-31": {
-        "total": 9,
+        "total": 19,
         "done": 0
       },
       "2027-01-01": {
@@ -217,9 +217,9 @@
     }
   ],
   "calendar_dots": {
-    "2026-12-29": 7,
+    "2026-12-29": 4,
     "2027-01-01": 6,
-    "2026-12-31": 9,
+    "2026-12-31": 19,
     "2027-01-06": 3,
     "2027-01-02": 4,
     "2026-12-26": 20,
@@ -228,7 +228,6 @@
     "2026-12-22": 1,
     "2026-12-21": 2,
     "2026-12-16": 2,
-    "2026-12-30": 7,
     "2026-12-28": 1,
     "2026-12-27": 1,
     "2026-12-11": 105,
