@@ -1,20 +1,30 @@
 {
-  "updated": "2026-12-31T04:52:06Z",
+  "updated": "2026-12-31T05:02:06Z",
   "summary": {
     "total": 693,
     "done": 592,
     "not_started": 47,
     "in_progress": 2,
     "backlog": 17,
-    "overdue": 7,
+    "overdue": 14,
     "pct": 85
   },
   "today": {
-    "date": "2026-12-30",
-    "weekday": "Wednesday",
-    "total": 14,
+    "date": "2026-12-31",
+    "weekday": "Thursday",
+    "total": 23,
     "done": 0,
     "tasks": [
+      {
+        "name": "Archive reMarkable notebooks and organize folders",
+        "status": "Not Started",
+        "focus": "\u26a1 quick"
+      },
+      {
+        "name": "Archive stale work OneDrive docs and free space",
+        "status": "Not Started",
+        "focus": "\u26a1 quick"
+      },
       {
         "name": "Draft  Commercialization Agent GA rollout plan",
         "status": "Not Started",
@@ -26,14 +36,39 @@
         "focus": "\u270d\ufe0f write"
       },
       {
+        "name": "Draft Commercialization Agent technical design doc of current state",
+        "status": "Not Started",
+        "focus": "\u270d\ufe0f write"
+      },
+      {
         "name": "Draft decision doc of L7 sync recommendation",
         "status": "In progress",
         "focus": "\u270d\ufe0f write"
       },
       {
+        "name": "Draft technical architecture doc for the agent",
+        "status": "Not Started",
+        "focus": "\u270d\ufe0f write"
+      },
+      {
+        "name": "Explore 2027 Eng. team plan and two-pizza squad split",
+        "status": "Not Started",
+        "focus": "\ud83e\udde0 think"
+      },
+      {
         "name": "Read Omkar's CAgent document; note takeaways",
         "status": "Not Started",
         "focus": "\ud83d\udd0d review"
+      },
+      {
+        "name": "Review Kingpin March 30 goal; add gaps",
+        "status": "Not Started",
+        "focus": "\ud83d\udd0d review"
+      },
+      {
+        "name": "Schedule recurring dog-grooming appointment",
+        "status": "Not Started",
+        "focus": "\u26a1 quick"
       },
       {
         "name": "Submit Berlin trip refund request",
@@ -51,45 +86,55 @@
         "focus": "\ud83e\udde0 think"
       },
       {
-        "name": "Archive reMarkable notebooks and organize folders",
+        "name": "Archive old Apple Notes and organize folders",
         "status": "Not Started",
         "focus": "\u26a1 quick"
       },
       {
-        "name": "Archive stale work OneDrive docs and free space",
+        "name": "Book nails appointment",
         "status": "Not Started",
         "focus": "\u26a1 quick"
       },
       {
-        "name": "Draft Commercialization Agent technical design doc of current state",
+        "name": "Clear work inbox",
         "status": "Not Started",
-        "focus": "\u270d\ufe0f write"
+        "focus": "\u26a1 quick"
       },
       {
-        "name": "Draft technical architecture doc for the agent",
-        "status": "Not Started",
-        "focus": "\u270d\ufe0f write"
-      },
-      {
-        "name": "Explore 2027 Eng. team plan and two-pizza squad split",
-        "status": "Not Started",
-        "focus": "\ud83e\udde0 think"
-      },
-      {
-        "name": "Review Kingpin March 30 goal; add gaps",
+        "name": "Monthly CP Metrics Analysis",
         "status": "Not Started",
         "focus": "\ud83d\udd0d review"
       },
       {
-        "name": "Schedule recurring dog-grooming appointment",
+        "name": "Process and organize December recordings",
         "status": "Not Started",
         "focus": "\u26a1 quick"
+      },
+      {
+        "name": "Replace toothbrush",
+        "status": "Not Started",
+        "focus": "\u26a1 quick"
+      },
+      {
+        "name": "Review MBR feedback and address actions",
+        "status": "Not Started",
+        "focus": "\ud83d\udd0d review"
+      },
+      {
+        "name": "Review calendar and task list to finalize next-week priorities",
+        "status": "Not Started",
+        "focus": "\ud83d\udd0d review"
+      },
+      {
+        "name": "Update weekly project recap overview ",
+        "status": "Not Started",
+        "focus": "\u270d\ufe0f write"
       }
     ]
   },
   "week": {
     "number": 53,
-    "progress_pct": 43,
+    "progress_pct": 57,
     "days": {
       "2026-12-28": {
         "total": 1,
@@ -123,51 +168,51 @@
   },
   "upcoming": [
     {
-      "name": "Clear work inbox",
-      "date": "2026-12-31",
-      "focus": "\u26a1 quick",
-      "status": "Not Started"
-    },
-    {
-      "name": "Book nails appointment",
-      "date": "2026-12-31",
-      "focus": "\u26a1 quick",
-      "status": "Not Started"
-    },
-    {
-      "name": "Update weekly project recap overview ",
-      "date": "2026-12-31",
+      "name": "Draft Q1 goals for work and personal growth",
+      "date": "2027-01-01",
       "focus": "\u270d\ufe0f write",
       "status": "Not Started"
     },
     {
-      "name": "Review calendar and task list to finalize next-week priorities",
-      "date": "2026-12-31",
-      "focus": "\ud83d\udd0d review",
+      "name": "Write weekly Commercialization status report for distribution",
+      "date": "2027-01-01",
+      "focus": "\u270d\ufe0f write",
       "status": "Not Started"
     },
     {
-      "name": "Monthly CP Metrics Analysis",
-      "date": "2026-12-31",
-      "focus": "\ud83d\udd0d review",
+      "name": "Create 2027 vision board",
+      "date": "2027-01-01",
+      "focus": "\ud83e\udde0 think",
       "status": "Not Started"
     },
     {
-      "name": "Replace toothbrush",
-      "date": "2026-12-31",
-      "focus": "\u26a1 quick",
+      "name": "Draft 2027 personal and professional goals",
+      "date": "2027-01-01",
+      "focus": "\ud83e\udde0 think",
       "status": "Not Started"
     },
     {
-      "name": "Review MBR feedback and address actions",
-      "date": "2026-12-31",
-      "focus": "\ud83d\udd0d review",
+      "name": "Take time off at least once per quarter",
+      "date": "2027-01-01",
+      "focus": "\ud83e\udde0 think",
       "status": "Not Started"
     },
     {
-      "name": "Process and organize December recordings",
-      "date": "2026-12-31",
-      "focus": "\u26a1 quick",
+      "name": "Finalize the 1\u20132 Product Transition supporting documents",
+      "date": "2027-01-01",
+      "focus": "\ud83e\udde0 think",
+      "status": "Not Started"
+    },
+    {
+      "name": "Substack weekly post",
+      "date": "2027-01-02",
+      "focus": "\u270d\ufe0f write",
+      "status": "Not Started"
+    },
+    {
+      "name": "Reconcile personal finance accounts",
+      "date": "2027-01-02",
+      "focus": "\ud83e\udde0 think",
       "status": "Not Started"
     }
   ],
