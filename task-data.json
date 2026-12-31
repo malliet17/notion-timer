@@ -1,47 +1,22 @@
 {
-  "updated": "2026-12-31T21:12:07Z",
+  "updated": "2026-12-31T21:22:07Z",
   "summary": {
     "total": 694,
     "done": 592,
     "not_started": 48,
     "in_progress": 2,
     "backlog": 17,
-    "overdue": 4,
+    "overdue": 0,
     "pct": 85
   },
   "today": {
     "date": "2026-12-31",
     "weekday": "Thursday",
-    "total": 23,
+    "total": 21,
     "done": 0,
     "tasks": [
       {
-        "name": "Read Omkar's CAgent document; note takeaways",
-        "status": "Not Started",
-        "focus": "\ud83d\udd0d review"
-      },
-      {
-        "name": "Submit Berlin trip refund request",
-        "status": "Not Started",
-        "focus": "\ud83d\udd0d review"
-      },
-      {
-        "name": "Submit Forte request",
-        "status": "Not Started",
-        "focus": "\u26a1 quick"
-      },
-      {
-        "name": "Update 2027 calendar and routine 1:1s including with Ralf",
-        "status": "Not Started",
-        "focus": "\ud83e\udde0 think"
-      },
-      {
         "name": "Archive old Apple Notes and organize folders",
-        "status": "Not Started",
-        "focus": "\u26a1 quick"
-      },
-      {
-        "name": "Archive reMarkable notebooks and organize folders",
         "status": "Not Started",
         "focus": "\u26a1 quick"
       },
@@ -101,14 +76,14 @@
         "focus": "\u26a1 quick"
       },
       {
+        "name": "Read Omkar's CAgent document; note takeaways",
+        "status": "Not Started",
+        "focus": "\ud83d\udd0d review"
+      },
+      {
         "name": "Replace toothbrush",
         "status": "Not Started",
         "focus": "\u26a1 quick"
-      },
-      {
-        "name": "Review Kingpin March 30 goal; add gaps",
-        "status": "Not Started",
-        "focus": "\ud83d\udd0d review"
       },
       {
         "name": "Review MBR feedback and address actions",
@@ -126,6 +101,21 @@
         "focus": "\u26a1 quick"
       },
       {
+        "name": "Submit Berlin trip refund request",
+        "status": "Not Started",
+        "focus": "\ud83d\udd0d review"
+      },
+      {
+        "name": "Submit Forte request",
+        "status": "Not Started",
+        "focus": "\u26a1 quick"
+      },
+      {
+        "name": "Update 2027 calendar and routine 1:1s including with Ralf",
+        "status": "Not Started",
+        "focus": "\ud83e\udde0 think"
+      },
+      {
         "name": "Update weekly project recap overview ",
         "status": "Not Started",
         "focus": "\u270d\ufe0f write"
@@ -141,7 +131,7 @@
         "done": 1
       },
       "2026-12-29": {
-        "total": 4,
+        "total": 0,
         "done": 0
       },
       "2026-12-30": {
@@ -149,7 +139,7 @@
         "done": 0
       },
       "2026-12-31": {
-        "total": 19,
+        "total": 21,
         "done": 0
       },
       "2027-01-01": {
@@ -157,7 +147,7 @@
         "done": 0
       },
       "2027-01-02": {
-        "total": 4,
+        "total": 5,
         "done": 0
       },
       "2027-01-03": {
@@ -210,18 +200,17 @@
       "status": "Not Started"
     },
     {
-      "name": "Reconcile personal finance accounts",
+      "name": "Archive reMarkable notebooks and organize folders",
       "date": "2027-01-02",
-      "focus": "\ud83e\udde0 think",
+      "focus": "\u26a1 quick",
       "status": "Not Started"
     }
   ],
   "calendar_dots": {
-    "2026-12-29": 4,
+    "2026-12-31": 21,
     "2027-01-01": 6,
-    "2026-12-31": 19,
     "2027-01-06": 3,
-    "2027-01-02": 4,
+    "2027-01-02": 5,
     "2026-12-26": 20,
     "2026-12-24": 7,
     "2026-12-18": 5,
@@ -231,6 +220,7 @@
     "2026-12-28": 1,
     "2026-12-27": 1,
     "2026-12-11": 105,
+    "2027-01-04": 2,
     "2026-11-11": 13,
     "2026-11-25": 16,
     "2026-12-03": 21,
@@ -281,7 +271,6 @@
     "2026-09-08": 5,
     "2026-09-10": 1,
     "2026-09-07": 1,
-    "2027-01-04": 1,
     "2026-09-04": 5,
     "2026-09-02": 3,
     "2026-09-03": 11,
