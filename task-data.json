@@ -1,18 +1,18 @@
 {
-  "updated": "2027-01-01T04:52:07Z",
+  "updated": "2027-01-01T05:02:07Z",
   "summary": {
     "total": 693,
     "done": 592,
     "not_started": 47,
     "in_progress": 2,
     "backlog": 17,
-    "overdue": 0,
+    "overdue": 21,
     "pct": 85
   },
   "today": {
-    "date": "2026-12-31",
-    "weekday": "Thursday",
-    "total": 21,
+    "date": "2027-01-01",
+    "weekday": "Friday",
+    "total": 27,
     "done": 0,
     "tasks": [
       {
@@ -119,12 +119,42 @@
         "name": "Update weekly project recap overview ",
         "status": "Not Started",
         "focus": "\u270d\ufe0f write"
+      },
+      {
+        "name": "Create 2027 vision board",
+        "status": "Not Started",
+        "focus": "\ud83e\udde0 think"
+      },
+      {
+        "name": "Draft 2027 personal and professional goals",
+        "status": "Not Started",
+        "focus": "\ud83e\udde0 think"
+      },
+      {
+        "name": "Draft Q1 goals for work and personal growth",
+        "status": "Not Started",
+        "focus": "\u270d\ufe0f write"
+      },
+      {
+        "name": "Finalize the 1\u20132 Product Transition supporting documents",
+        "status": "Not Started",
+        "focus": "\ud83e\udde0 think"
+      },
+      {
+        "name": "Take time off at least once per quarter",
+        "status": "Not Started",
+        "focus": "\ud83e\udde0 think"
+      },
+      {
+        "name": "Write weekly Commercialization status report for distribution",
+        "status": "Not Started",
+        "focus": "\u270d\ufe0f write"
       }
     ]
   },
   "week": {
     "number": 53,
-    "progress_pct": 57,
+    "progress_pct": 71,
     "days": {
       "2026-12-28": {
         "total": 1,
@@ -158,42 +188,6 @@
   },
   "upcoming": [
     {
-      "name": "Draft Q1 goals for work and personal growth",
-      "date": "2027-01-01",
-      "focus": "\u270d\ufe0f write",
-      "status": "Not Started"
-    },
-    {
-      "name": "Write weekly Commercialization status report for distribution",
-      "date": "2027-01-01",
-      "focus": "\u270d\ufe0f write",
-      "status": "Not Started"
-    },
-    {
-      "name": "Create 2027 vision board",
-      "date": "2027-01-01",
-      "focus": "\ud83e\udde0 think",
-      "status": "Not Started"
-    },
-    {
-      "name": "Draft 2027 personal and professional goals",
-      "date": "2027-01-01",
-      "focus": "\ud83e\udde0 think",
-      "status": "Not Started"
-    },
-    {
-      "name": "Take time off at least once per quarter",
-      "date": "2027-01-01",
-      "focus": "\ud83e\udde0 think",
-      "status": "Not Started"
-    },
-    {
-      "name": "Finalize the 1\u20132 Product Transition supporting documents",
-      "date": "2027-01-01",
-      "focus": "\ud83e\udde0 think",
-      "status": "Not Started"
-    },
-    {
       "name": "Substack weekly post",
       "date": "2027-01-02",
       "focus": "\u270d\ufe0f write",
@@ -203,6 +197,42 @@
       "name": "Archive reMarkable notebooks and organize folders",
       "date": "2027-01-02",
       "focus": "\u26a1 quick",
+      "status": "Not Started"
+    },
+    {
+      "name": "Reconcile personal finance accounts",
+      "date": "2027-01-02",
+      "focus": "\ud83e\udde0 think",
+      "status": "Not Started"
+    },
+    {
+      "name": "Archive old Google Drive content and remove duplicates",
+      "date": "2027-01-02",
+      "focus": "\u26a1 quick",
+      "status": "Not Started"
+    },
+    {
+      "name": "Draft personal mission statement",
+      "date": "2027-01-02",
+      "focus": "\u270d\ufe0f write",
+      "status": "Not Started"
+    },
+    {
+      "name": "Update resume",
+      "date": "2027-01-03",
+      "focus": "\u270d\ufe0f write",
+      "status": "Not Started"
+    },
+    {
+      "name": "Review Kingpin March 30 goal; add gaps",
+      "date": "2027-01-04",
+      "focus": "\ud83d\udd0d review",
+      "status": "Not Started"
+    },
+    {
+      "name": "Draft CAgent vision document + add governance tenets and beta gate ",
+      "date": "2027-01-04",
+      "focus": "\u270d\ufe0f write",
       "status": "Not Started"
     }
   ],
