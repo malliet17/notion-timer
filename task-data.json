@@ -1,18 +1,18 @@
 {
-  "updated": "2027-01-02T05:22:09Z",
+  "updated": "2027-01-02T05:32:08Z",
   "summary": {
     "total": 693,
     "done": 595,
     "not_started": 44,
     "in_progress": 2,
     "backlog": 17,
-    "overdue": 31,
+    "overdue": 29,
     "pct": 86
   },
   "today": {
     "date": "2027-01-02",
     "weekday": "Saturday",
-    "total": 36,
+    "total": 34,
     "done": 0,
     "tasks": [
       {
@@ -151,22 +151,12 @@
         "focus": "\ud83d\udd0d review"
       },
       {
-        "name": "Take time off at least once per quarter",
-        "status": "Not Started",
-        "focus": "\ud83e\udde0 think"
-      },
-      {
         "name": "Update 2027 calendar and routine 1:1s including with Ralf",
         "status": "Not Started",
         "focus": "\ud83e\udde0 think"
       },
       {
         "name": "Update weekly project recap overview ",
-        "status": "Not Started",
-        "focus": "\u270d\ufe0f write"
-      },
-      {
-        "name": "Update workshop agenda for Commercialization Agent",
         "status": "Not Started",
         "focus": "\u270d\ufe0f write"
       },
@@ -218,7 +208,7 @@
         "done": 0
       },
       "2027-01-01": {
-        "total": 18,
+        "total": 16,
         "done": 3
       },
       "2027-01-02": {
@@ -235,6 +225,12 @@
     {
       "name": "Update resume",
       "date": "2027-01-03",
+      "focus": "\u270d\ufe0f write",
+      "status": "Not Started"
+    },
+    {
+      "name": "Update workshop agenda for Commercialization Agent",
+      "date": "2027-01-04",
       "focus": "\u270d\ufe0f write",
       "status": "Not Started"
     },
@@ -273,16 +269,11 @@
       "date": "2027-01-06",
       "focus": "\ud83e\udde0 think",
       "status": "Not Started"
-    },
-    {
-      "name": "Run PUI code-scan pilot and measure fraud coverage",
-      "date": "2027-01-06",
-      "focus": "\ud83e\udde0 think",
-      "status": "Not Started"
     }
   ],
   "calendar_dots": {
-    "2027-01-01": 18,
+    "2027-01-04": 4,
+    "2027-01-01": 16,
     "2027-01-06": 3,
     "2027-01-02": 5,
     "2026-12-31": 16,
@@ -295,7 +286,6 @@
     "2026-12-28": 1,
     "2026-12-27": 1,
     "2026-12-11": 105,
-    "2027-01-04": 3,
     "2026-11-11": 13,
     "2026-11-25": 16,
     "2026-12-03": 21,
@@ -311,6 +301,7 @@
     "2026-12-01": 2,
     "2026-12-12": 4,
     "2026-12-04": 3,
+    "2027-01-09": 1,
     "2026-12-14": 1,
     "2026-11-19": 1,
     "2026-05-21": 8,
