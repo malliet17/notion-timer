@@ -1,20 +1,40 @@
 {
-  "updated": "2027-01-02T12:22:09Z",
+  "updated": "2027-01-02T12:32:09Z",
   "summary": {
-    "total": 694,
+    "total": 722,
     "done": 598,
-    "not_started": 42,
+    "not_started": 70,
     "in_progress": 2,
     "backlog": 17,
-    "overdue": 0,
-    "pct": 86
+    "overdue": 4,
+    "pct": 83
   },
   "today": {
     "date": "2027-01-02",
     "weekday": "Saturday",
-    "total": 23,
+    "total": 27,
     "done": 0,
     "tasks": [
+      {
+        "name": "Clarify workshop requirements with leadership and finalize the invite",
+        "status": "Not Started",
+        "focus": "\ud83e\udde0 think"
+      },
+      {
+        "name": "Confirm workshop dates and send a calendar invite",
+        "status": "Not Started",
+        "focus": "\ud83e\udde0 think"
+      },
+      {
+        "name": "Send both write-ups (re:Invent and one other item) to the team for review",
+        "status": "Not Started",
+        "focus": "\ud83e\udde0 think"
+      },
+      {
+        "name": "Update own board",
+        "status": "Not Started",
+        "focus": "\ud83e\udde0 think"
+      },
       {
         "name": "Annual review for growth (work)",
         "status": "Not Started",
@@ -217,6 +237,8 @@
     }
   ],
   "calendar_dots": {
+    "2026-12-04": 5,
+    "2026-12-10": 4,
     "2027-01-08": 1,
     "2027-01-04": 6,
     "2027-01-01": 4,
@@ -237,7 +259,6 @@
     "2026-11-25": 16,
     "2026-12-03": 21,
     "2026-12-07": 1,
-    "2026-12-10": 2,
     "2026-12-23": 2,
     "2026-11-09": 11,
     "2027-01-07": 2,
@@ -247,7 +268,6 @@
     "2026-11-04": 4,
     "2026-12-01": 2,
     "2026-12-12": 4,
-    "2026-12-04": 3,
     "2027-01-09": 1,
     "2026-12-14": 1,
     "2026-11-19": 1,
