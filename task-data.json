@@ -1,30 +1,20 @@
 {
-  "updated": "2027-01-02T12:52:10Z",
+  "updated": "2027-01-02T13:02:10Z",
   "summary": {
-    "total": 738,
-    "done": 601,
-    "not_started": 59,
+    "total": 737,
+    "done": 602,
+    "not_started": 52,
     "in_progress": 2,
     "backlog": 17,
-    "overdue": 2,
-    "pct": 81
+    "overdue": 0,
+    "pct": 82
   },
   "today": {
     "date": "2027-01-02",
     "weekday": "Saturday",
-    "total": 25,
+    "total": 23,
     "done": 0,
     "tasks": [
-      {
-        "name": "Share the March scope V1 in the team chat for input, then in the broader chat for leadership alignment",
-        "status": "Not Started",
-        "focus": "\ud83e\udde0 think"
-      },
-      {
-        "name": "Update weekly project overview for review",
-        "status": "Not Started",
-        "focus": "\u270d\ufe0f write"
-      },
       {
         "name": "Annual review for growth (work)",
         "status": "Not Started",
@@ -163,8 +153,8 @@
         "done": 2
       },
       "2027-01-01": {
-        "total": 30,
-        "done": 4
+        "total": 34,
+        "done": 5
       },
       "2027-01-02": {
         "total": 23,
@@ -220,17 +210,17 @@
       "status": "Not Started"
     },
     {
-      "name": "Finalize offsite scheduling and try to get leadership for a second day",
+      "name": "Test Nikita error display and check how it populates on the Canva",
       "date": "2027-01-04",
-      "focus": "\ud83d\udce8 comms",
+      "focus": "\ud83e\udde0 think",
       "status": "Not Started"
     }
   ],
   "calendar_dots": {
+    "2027-01-01": 34,
+    "2027-01-04": 15,
     "2027-01-03": 7,
-    "2027-01-01": 30,
-    "2027-01-04": 11,
-    "2027-01-08": 2,
+    "2027-01-08": 1,
     "2026-12-24": 8,
     "2026-12-10": 4,
     "2027-01-02": 23,
