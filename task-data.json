@@ -1,39 +1,29 @@
 {
-  "updated": "2027-01-02T12:42:10Z",
+  "updated": "2027-01-02T12:52:10Z",
   "summary": {
-    "total": 722,
-    "done": 598,
-    "not_started": 67,
+    "total": 738,
+    "done": 601,
+    "not_started": 59,
     "in_progress": 2,
     "backlog": 17,
-    "overdue": 4,
-    "pct": 83
+    "overdue": 2,
+    "pct": 81
   },
   "today": {
     "date": "2027-01-02",
     "weekday": "Saturday",
-    "total": 27,
+    "total": 25,
     "done": 0,
     "tasks": [
       {
-        "name": "Clarify workshop requirements with leadership and finalize the invite",
+        "name": "Share the March scope V1 in the team chat for input, then in the broader chat for leadership alignment",
         "status": "Not Started",
         "focus": "\ud83e\udde0 think"
       },
       {
-        "name": "Confirm workshop dates and send a calendar invite",
+        "name": "Update weekly project overview for review",
         "status": "Not Started",
-        "focus": "\ud83e\udde0 think"
-      },
-      {
-        "name": "Send both write-ups (re:Invent and one other item) to the team for review",
-        "status": "Not Started",
-        "focus": "\ud83e\udde0 think"
-      },
-      {
-        "name": "Update own board",
-        "status": "Not Started",
-        "focus": "\ud83e\udde0 think"
+        "focus": "\u270d\ufe0f write"
       },
       {
         "name": "Annual review for growth (work)",
@@ -173,7 +163,7 @@
         "done": 2
       },
       "2027-01-01": {
-        "total": 6,
+        "total": 30,
         "done": 4
       },
       "2027-01-02": {
@@ -181,12 +171,18 @@
         "done": 0
       },
       "2027-01-03": {
-        "total": 6,
+        "total": 7,
         "done": 0
       }
     }
   },
   "upcoming": [
+    {
+      "name": "Get back to Youssuf",
+      "date": "2027-01-03",
+      "focus": "\ud83d\udce8 comms",
+      "status": "Not Started"
+    },
     {
       "name": "Set up quarterly mentoring meetings with Jeremiah",
       "date": "2027-01-03",
@@ -224,30 +220,23 @@
       "status": "Not Started"
     },
     {
-      "name": "Update workshop agenda for Commercialization Agent",
+      "name": "Finalize offsite scheduling and try to get leadership for a second day",
       "date": "2027-01-04",
-      "focus": "\u270d\ufe0f write",
-      "status": "Not Started"
-    },
-    {
-      "name": "Read Omkar's CAgent document; note takeaways",
-      "date": "2027-01-04",
-      "focus": "\ud83d\udd0d review",
+      "focus": "\ud83d\udce8 comms",
       "status": "Not Started"
     }
   ],
   "calendar_dots": {
-    "2026-12-04": 5,
+    "2027-01-03": 7,
+    "2027-01-01": 30,
+    "2027-01-04": 11,
+    "2027-01-08": 2,
+    "2026-12-24": 8,
     "2026-12-10": 4,
-    "2027-01-01": 6,
-    "2027-01-08": 1,
-    "2027-01-04": 6,
     "2027-01-02": 23,
-    "2027-01-03": 6,
     "2027-01-06": 3,
     "2026-12-31": 2,
     "2026-12-26": 20,
-    "2026-12-24": 7,
     "2026-12-18": 5,
     "2026-12-22": 1,
     "2026-12-21": 2,
@@ -268,6 +257,7 @@
     "2026-11-04": 4,
     "2026-12-01": 2,
     "2026-12-12": 4,
+    "2026-12-04": 3,
     "2027-01-09": 1,
     "2026-12-14": 1,
     "2026-11-19": 1,
