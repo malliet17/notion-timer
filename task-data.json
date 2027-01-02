@@ -1,19 +1,19 @@
 {
-  "updated": "2027-01-02T03:42:09Z",
+  "updated": "2027-01-02T03:52:09Z",
   "summary": {
     "total": 693,
-    "done": 592,
-    "not_started": 47,
+    "done": 593,
+    "not_started": 46,
     "in_progress": 2,
     "backlog": 17,
     "overdue": 21,
-    "pct": 85
+    "pct": 86
   },
   "today": {
     "date": "2027-01-01",
     "weekday": "Friday",
-    "total": 27,
-    "done": 0,
+    "total": 35,
+    "done": 1,
     "tasks": [
       {
         "name": "Archive old Apple Notes and organize folders",
@@ -121,6 +121,21 @@
         "focus": "\u270d\ufe0f write"
       },
       {
+        "name": "Annual review for growth (work)",
+        "status": "Not Started",
+        "focus": "\ud83d\udd0d review"
+      },
+      {
+        "name": "Clear personal inbox",
+        "status": "Not Started",
+        "focus": "\u26a1 quick"
+      },
+      {
+        "name": "Complete initial AIKO bot configuration for Launch Support",
+        "status": "Not Started",
+        "focus": "\ud83e\udde0 think"
+      },
+      {
         "name": "Create 2027 vision board",
         "status": "Not Started",
         "focus": "\ud83e\udde0 think"
@@ -136,9 +151,29 @@
         "focus": "\u270d\ufe0f write"
       },
       {
+        "name": "Drive transition to a product role",
+        "status": "Not Started",
+        "focus": "\ud83e\udde0 think"
+      },
+      {
         "name": "Finalize the 1\u20132 Product Transition supporting documents",
         "status": "Not Started",
         "focus": "\ud83e\udde0 think"
+      },
+      {
+        "name": "Schedule time with Jeremiah to review AIKO bot setup",
+        "status": "Not Started",
+        "focus": "\ud83d\udce8 comms"
+      },
+      {
+        "name": "Set up quarterly mentoring meetings with Jeremiah",
+        "status": "Not Started",
+        "focus": "\ud83d\udce8 comms"
+      },
+      {
+        "name": "Sprint planning update for Commercialization Agent",
+        "status": "Not Started",
+        "focus": "\u270d\ufe0f write"
       },
       {
         "name": "Take time off at least once per quarter",
@@ -146,8 +181,13 @@
         "focus": "\ud83e\udde0 think"
       },
       {
-        "name": "Write weekly Commercialization status report for distribution",
+        "name": "Update workshop agenda for Commercialization Agent",
         "status": "Not Started",
+        "focus": "\u270d\ufe0f write"
+      },
+      {
+        "name": "Write weekly Commercialization status report for distribution",
+        "status": "Done",
         "focus": "\u270d\ufe0f write"
       }
     ]
@@ -173,8 +213,8 @@
         "done": 0
       },
       "2027-01-01": {
-        "total": 6,
-        "done": 0
+        "total": 14,
+        "done": 1
       },
       "2027-01-02": {
         "total": 5,
@@ -237,8 +277,8 @@
     }
   ],
   "calendar_dots": {
+    "2027-01-01": 14,
     "2026-12-31": 21,
-    "2027-01-01": 6,
     "2027-01-06": 3,
     "2027-01-02": 5,
     "2026-12-26": 20,
